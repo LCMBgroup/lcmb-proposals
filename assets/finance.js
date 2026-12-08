@@ -91,6 +91,6 @@
 (function(){
   var me = document.currentScript || document.querySelector('script[src*="finance.js"]');
   var s = document.createElement('script');
-  s.src = (me && me.src ? me.src.replace(/finance\.js.*$/, '') : '../assets/') + 'savings.js?v=1';
+  s.src = (me && me.src ? me.src.replace(/finance\.js.*$/, '') : '../assets/') + 'savings.js?v=2';
   document.body.appendChild(s);
 })();
