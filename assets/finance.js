@@ -86,3 +86,11 @@
     });
   }
 })();
+
+// Bill savings estimator (solar & battery pages only; skipped on air con pages inside savings.js)
+(function(){
+  var me = document.currentScript || document.querySelector('script[src*="finance.js"]');
+  var s = document.createElement('script');
+  s.src = (me && me.src ? me.src.replace(/finance\.js.*$/, '') : '../assets/') + 'savings.js?v=1';
+  document.body.appendChild(s);
+})();
