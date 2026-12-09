@@ -17,7 +17,7 @@
     try { return (typeof OPTS !== 'undefined' && typeof cur !== 'undefined') ? OPTS[cur] : null; } catch (e) { return null; }
   }
   function solarKw(o) {
-    var txt = [o.name, o.cap, o.sum].concat(o.list || []).join(' | ');
+    var txt = [o.name, o.cap, o.sum].concat(o.list || []).filter(function (s) { return !/existing|retain|kept/i.test(s || ''); }).join(' | ');
     var m = txt.match(/(\d+(?:\.\d+)?)\s*kW\s*(?:of\s+)?(?:new\s+)?solar/i);
     return m ? parseFloat(m[1]) : 0;
   }
