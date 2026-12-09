@@ -117,7 +117,7 @@
   function render() {
     var o = opt();
     var kw = o ? solarKw(o) : 0, kwh = o ? (+o.kwh || 0) : 0;
-    sec.style.display = (kw > 0 || kwh > 0) ? '' : 'none';
+    sec.style.display = ((kw > 0 || kwh > 0) && !(o && o.nosavings)) ? '' : 'none';
     sec.querySelectorAll('.sv-per button').forEach(function (b) { b.classList.toggle('on', (b.dataset.q === '1') === perQ); });
     var bill = parseFloat(inp.value);
     try { localStorage.setItem(key, JSON.stringify({ b: inp.value, q: perQ })); } catch (e) {}
