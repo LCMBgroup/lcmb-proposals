@@ -251,6 +251,7 @@
   footer{padding:34px 0 50px;color:var(--muted);font-size:13px;text-align:center}
   footer .logo{display:block;margin-bottom:6px}
   .note{font-size:13px;color:var(--muted);margin-top:12px}
+  @media(max-width:480px){.seg{display:grid !important;grid-template-columns:1fr 1fr;gap:4px;border-radius:18px}.seg button{text-align:center}}
 </style>
 <link rel="stylesheet" href="../assets/theme.css?v=8">
 </head>
@@ -273,6 +274,8 @@
   <div class="seg" role="tablist">
     <button data-opt="1">Option 1</button>
     <button data-opt="2">Option 2</button>
+    <button data-opt="3">Option 3</button>
+    <button data-opt="4">Option 4</button>
   </div>
   <div class="card opt">
     <div class="left">
@@ -295,8 +298,8 @@
 
 <section id="extras"><div class="wrap">
   <p class="kicker">Optional extras</p>
-  <h2>Add solar and a battery?</h2>
-  <p class="lead">Tick one to add it to your total. Option 1 keeps your existing solar if it's suitable; option 2 replaces it with a complete new system.</p>
+  <h2>Add anything else?</h2>
+  <p class="lead">Tick an extra to add it to your total.</p>
   <div class="addons" id="addons"></div>
   <div class="card total">
     <div><div style="font-weight:700">Your estimated total</div><div class="note" id="totNote" style="margin-top:2px">Option 1, inc GST</div></div>
@@ -338,6 +341,8 @@
         <div class="seg" style="margin:0" id="seg2">
           <button data-opt="1">Option 1</button>
           <button data-opt="2">Option 2</button>
+          <button data-opt="3">Option 3</button>
+          <button data-opt="4">Option 4</button>
         </div>
         <input type="hidden" id="nm" value="Russell Akers"><input type="hidden" id="em" value="russellakers75@gmail.com"><input type="hidden" id="ph" value=""><input type="checkbox" id="ag" checked hidden>
         <p class="oneTap">Tap below, then pick a time that suits you from our available times. It's free, takes about an hour, and there are no forms to fill in.</p>
@@ -378,7 +383,7 @@
   </div>
   <div class="card lukenote">
     <img src="../assets/luke.png" alt="Luke Muir">
-    <div><p>"Good speaking with you, Russell, and congratulations on the new home. I've narrowed the ducted air con down to Samsung and Daikin, and you can add either solar and battery option below. Doing it all as one project means the electrical work, switchboard and install team are all coordinated."</p><b>Luke Muir</b> <span>· Director, LCMB Group · <a href="tel:0483927024">0483 927 024</a></span></div>
+    <div><p>"Good speaking with you, Russell, and congratulations on the new home. I've narrowed the ducted air con down to Samsung and Daikin, and there are two solar and battery options as well. Doing it all as one project means the electrical work, switchboard and install team are all coordinated."</p><b>Luke Muir</b> <span>· Director, LCMB Group · <a href="tel:0483927024">0483 927 024</a></span></div>
   </div>
   <div class="rv-mini">
     <div class="card review"><div class="stars">★★★★★</div><p>Luke, Harry and the team installed my roof top panels and a large battery on Monday morning. They arrived on time, didn't muck around and completed the job by 1pm. No mess and no hassles. Highly recommended.</p><div class="who"><i>A</i><div><b>Andrew C.</b><small>Solar + battery</small></div></div></div>
@@ -447,7 +452,7 @@
   <div class="card" style="margin-top:20px">
     <details><summary>Why 15.5kW?</summary><p>With five bedrooms, an office and multiple living areas, a 15.5kW cooling (18.0kW heating) single-phase ducted system is a reasonable preliminary allowance. We'll confirm the correct capacity through a site inspection and heat-load assessment.</p></details>
     <details><summary>Can I get smart zoning?</summary><p>The base price includes standard zoning. If you'd like an AirTouch control system, we can price it separately as an optional upgrade.</p></details>
-    <details><summary>Which solar and battery option suits me?</summary><p>If your current solar is large enough, relatively modern and performing correctly, option 1 keeps it and adds a GoodWe hybrid battery system, which avoids removing equipment that's still working. If it's too small, too old or unsuitable, option 2 replaces it with a complete new solar and battery system. I'll check the network records and aerial imagery first, and confirm at the site inspection.</p></details>
+    <details><summary>Which solar and battery option suits me?</summary><p>If your current solar is large enough, relatively modern and performing correctly, Option 3 keeps it and adds a GoodWe hybrid battery system, which avoids removing equipment that's still working. If it's too small, too old or unsuitable, Option 4 replaces it with a complete new solar and battery system. I'll check the network records and aerial imagery first, and confirm at the site inspection.</p></details>
     <details><summary>Will the battery run the ducted air con in a blackout?</summary><p>Full-home backup means the household circuits can stay connected during a grid outage. It doesn't mean every high-load appliance can run at the same time. The ducted air con and other large loads may need to be managed during an outage, depending on the inverter output, battery state and final system design.</p></details>
     <details><summary>When can it be installed?</summary><p>Installation availability is currently moving into January. The final date will depend on the selected equipment, network approvals and how quickly the site inspection and proposal are finalised.</p></details>
     <details><summary>Why is the price subject to inspection?</summary><p>All prices are always subject to inspection. On site we confirm your existing solar and inverter, roof space, switchboard, single-phase or three-phase supply, battery and inverter location, ducted system capacity and access, outdoor-unit location and zoning.</p></details>
@@ -465,7 +470,9 @@
 <script>
 const OPTS={
   1:{"cells": 0, "inv": "", "tag": "OPTION 1 · SAMSUNG", "name": "Samsung 15.5kW ducted air con", "cap": "15.5kW cooling · 18.0kW heating", "kwh": 0, "price": 15900, "sum": "Samsung 15.5kW ducted air con", "clbl": "OPTION 1 · NO BATTERY", "list": ["Samsung AC160TNHPKG/SA indoor unit with AC160TXAPKG/SA outdoor unit", "15.5kW cooling (18.0kW heating) single-phase ducted system", "Standard zoning (7 zones allowed for) and wall controller", "New insulated ductwork", "Supply-air outlets and return-air grille", "Zone motors and associated controls", "New electrical supply and outdoor isolator", "Installation, testing and commissioning", "Exact capacity, outlet quantities and zoning confirmed at site inspection", "10-year LCMB Group workmanship warranty", "Installed by our directly employed team. No subcontractors."], "fit": "<b>The most cost-effective</b> of the brands we discussed, while still a reliable ducted system.", "psub": "including GST, subject to site inspection"},
-  2:{"cells": 0, "inv": "", "tag": "OPTION 2 · DAIKIN", "name": "Daikin 15.5kW ducted air con", "cap": "15.5kW cooling · 18.0kW heating", "kwh": 0, "price": 17550, "sum": "Daikin 15.5kW ducted air con", "clbl": "OPTION 2 · NO BATTERY", "list": ["Daikin FDYAN160AV1 indoor unit with RZA160C2V1 outdoor unit", "15.5kW cooling (18.0kW heating) single-phase ducted system", "Standard zoning (7 zones allowed for) and wall controller", "New insulated ductwork", "Supply-air outlets and return-air grille", "Zone motors and associated controls", "New electrical supply and outdoor isolator", "Installation, testing and commissioning", "Exact capacity, outlet quantities and zoning confirmed at site inspection", "10-year LCMB Group workmanship warranty", "Installed by our directly employed team. No subcontractors."], "fit": "<b>The premium-priced option</b>, with a strong reputation for residential ducted air conditioning.", "psub": "including GST, subject to site inspection"}
+  2:{"cells": 0, "inv": "", "tag": "OPTION 2 · DAIKIN", "name": "Daikin 15.5kW ducted air con", "cap": "15.5kW cooling · 18.0kW heating", "kwh": 0, "price": 17550, "sum": "Daikin 15.5kW ducted air con", "clbl": "OPTION 2 · NO BATTERY", "list": ["Daikin FDYAN160AV1 indoor unit with RZA160C2V1 outdoor unit", "15.5kW cooling (18.0kW heating) single-phase ducted system", "Standard zoning (7 zones allowed for) and wall controller", "New insulated ductwork", "Supply-air outlets and return-air grille", "Zone motors and associated controls", "New electrical supply and outdoor isolator", "Installation, testing and commissioning", "Exact capacity, outlet quantities and zoning confirmed at site inspection", "10-year LCMB Group workmanship warranty", "Installed by our directly employed team. No subcontractors."], "fit": "<b>The premium-priced option</b>, with a strong reputation for residential ducted air conditioning.", "psub": "including GST, subject to site inspection"},
+  3:{"cells": 0, "inv": "", "tag": "OPTION 3 · SOLAR & BATTERY", "name": "26.55kWh GoodWe battery, keeping your solar", "cap": "27kWh · 26.55kWh usable", "kwh": 26.55, "price": 10500, "sum": "26.55kWh GoodWe battery with your existing solar", "clbl": "OPTION 3 · 26.55kWh", "list": ["GoodWe GW9.9K-EHA-G20 9.9kW single-phase hybrid inverter, replacing your existing solar inverter", "Removal and disposal of your existing solar inverter", "3 × GoodWe GW9.0-BAT-D-G20 batteries (27kWh, 26.55kWh usable)", "Your existing solar panels retained, subject to testing", "Full-home backup, subject to site inspection", "Applicable rebates included", "10-year LCMB Group workmanship warranty", "Installed by our directly employed team. No subcontractors."], "fit": "<b>Keeps your existing solar</b> if it's large enough, relatively modern and performing correctly, and adds a GoodWe hybrid battery system.", "psub": "including GST, with applicable rebates included, subject to site inspection"},
+  4:{"cells": 0, "inv": "", "tag": "OPTION 4 · SOLAR & BATTERY", "name": "New 13.3kW solar + 35.4kWh battery", "cap": "13.3kW solar · 35.4kWh usable", "kwh": 35.4, "price": 18650, "sum": "New 13.3kW solar · 35.4kWh usable GoodWe battery", "clbl": "OPTION 4 · 35.4kWh", "list": ["13.3kW of new solar: 28 × JA Solar JAM54D40-475/LR panels", "GoodWe GW9.9K-EHA-G20 9.9kW single-phase hybrid inverter", "4 × GoodWe GW9.0-BAT-D-G20 batteries (36kWh, 35.4kWh usable)", "Removal and disposal of your existing solar system", "Full-home backup, subject to site inspection", "Applicable rebates included", "10-year LCMB Group workmanship warranty", "Installed by our directly employed team. No subcontractors."], "fit": "<b>A complete new solar and battery system</b>, if your current solar is too small, too old or unsuitable.", "psub": "including GST, with applicable rebates included, subject to site inspection"}
 };
 // typical average running loads (watts) — estimates
 const APPS=[
@@ -480,7 +487,7 @@ const APPS=[
   {id:"oven",t:"Cooktop / oven",w:1500,on:false,heavy:true},
   {id:"hw",t:"Electric hot water",w:3600,on:false,heavy:true}
 ];
-const ADDONS=[{"id": "sb1", "t": "Solar & battery 1: keep your existing solar", "d": "GoodWe GW9.999K-EHA-G20 9.999kW single-phase hybrid inverter replacing your existing solar inverter (removed and disposed of), 3 × GoodWe GW9.0-BAT-D-G20 batteries (27kWh, 26.55kWh usable), existing panels retained subject to testing, full-home backup subject to site inspection. Applicable rebates included.", "p": 10500}, {"id": "sb2", "t": "Solar & battery 2: new 13.3kW solar", "d": "28 × JA Solar JAM54D40-475/LR panels (13.3kW), GoodWe GW9.999K-EHA-G20 9.999kW single-phase hybrid inverter, 4 × GoodWe GW9.0-BAT-D-G20 batteries (36kWh, 35.4kWh usable), removal and disposal of the existing solar system, full-home backup subject to site inspection. Applicable rebates included.", "p": 18650}];
+const ADDONS=[{"id": "bat", "t": "Add a battery module", "d": "One extra GoodWe GW9.0-BAT-D-G20 battery module (9kWh, 8.85kWh usable), added to Option 3 or 4.", "p": 3500}, {"id": "at5", "t": "AirTouch 5", "d": "AirTouch 5 smart touchscreen zone control, added to Option 1 or 2.", "p": 2100}];
 let cur=1; const picked=new Set();
 const $=s=>document.querySelector(s);
 const fmt=n=>"$"+n.toLocaleString("en-AU");
