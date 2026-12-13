@@ -297,9 +297,9 @@
 
 
 <section id="extras"><div class="wrap">
-  <p class="kicker">Optional extras</p>
-  <h2>Add anything else?</h2>
-  <p class="lead">Tick an extra to add it to your total.</p>
+  <p class="kicker">Build your package</p>
+  <h2>Combine options or add extras</h2>
+  <p class="lead">Want air con and solar together? Tick an option below to combine it with the one you've chosen above, or add an extra. Your total updates as you go.</p>
   <div class="addons" id="addons"></div>
   <div class="card total">
     <div><div style="font-weight:700">Your estimated total</div><div class="note" id="totNote" style="margin-top:2px">Option 1, inc GST</div></div>
@@ -487,7 +487,7 @@ const APPS=[
   {id:"oven",t:"Cooktop / oven",w:1500,on:false,heavy:true},
   {id:"hw",t:"Electric hot water",w:3600,on:false,heavy:true}
 ];
-const ADDONS=[{"id": "bat", "t": "Add a battery module", "d": "One extra GoodWe GW9.0-BAT-D-G20 battery module (9kWh, 8.85kWh usable), added to Option 3 or 4.", "p": 3500}, {"id": "at5", "t": "AirTouch 5", "d": "AirTouch 5 smart touchscreen zone control, added to Option 1 or 2.", "p": 2100}];
+const ADDONS=[{"id": "o1", "g": "ac", "t": "Option 1: Samsung 15.5kW ducted air con", "d": "Add the Samsung ducted system to your solar and battery.", "p": 15900}, {"id": "o2", "g": "ac", "t": "Option 2: Daikin 15.5kW ducted air con", "d": "Add the Daikin ducted system to your solar and battery.", "p": 17550}, {"id": "o3", "g": "sb", "t": "Option 3: 26.55kWh battery, keeping your solar", "d": "Add a GoodWe hybrid inverter and 26.55kWh usable battery, keeping your existing solar.", "p": 10500}, {"id": "o4", "g": "sb", "t": "Option 4: new 13.3kW solar + 35.4kWh battery", "d": "Add a complete new solar system with a 35.4kWh usable GoodWe battery.", "p": 18650}, {"id": "bat", "t": "Extra battery module", "d": "One extra GoodWe GW9.0-BAT-D-G20 battery module (9kWh, 8.85kWh usable).", "p": 3500}, {"id": "at5", "t": "AirTouch 5", "d": "AirTouch 5 smart touchscreen zone control for your ducted air con.", "p": 2100}];
 let cur=1; const picked=new Set();
 const $=s=>document.querySelector(s);
 const fmt=n=>"$"+n.toLocaleString("en-AU");
@@ -503,7 +503,7 @@ function setOpt(n){
   $("#oFit").innerHTML=o.fit;
   document.querySelectorAll(".battery .cell").forEach((c,i)=>c.classList.toggle("off",i>=o.cells)); $("#invTxt").innerHTML=o.inv;
   Object.keys(OPTS).forEach(k=>document.querySelectorAll("table.cmp .c"+k).forEach(c=>c.classList.toggle("sel",+k===n)));
-  calc(); totals();
+  if(typeof renderAddons==='function'&&window.__rdy) renderAddons(); calc(); totals();
 }
 function hrsFor(kwh,w){ if(!w||!kwh) return null; return kwh*1000/w; }
 function fmtH(h){ if(h===null) return "—"; if(h>=48) return Math.round(h/24)+'<small> days</small>'; if(h>=10) return Math.round(h)+'<small> hrs</small>'; return h.toFixed(1)+'<small> hrs</small>'; }
@@ -522,15 +522,20 @@ function renderApps(){ if(!document.querySelector("#apps")) return;
   $("#apps").innerHTML=APPS.map(a=>`<label class="app ${a.on?'on':''} ${a.heavy?'heavy':''}" data-id="${a.id}"><span class="box">${chkW}</span><span><span class="t">${a.t}</span><br><span class="w">~${a.w.toLocaleString()} W${a.heavy?' · high load':''}</span></span></label>`).join("");
   document.querySelectorAll(".app").forEach(el=>el.onclick=()=>{const a=APPS.find(x=>x.id===el.dataset.id);a.on=!a.on;el.classList.toggle("on",a.on);calc();});
 }
+function pkg(){ const ac=cur<=2||picked.has("o1")||picked.has("o2"); const sb=cur>=3||picked.has("o3")||picked.has("o4"); return {ac,sb}; }
+function visAddon(a){ const k=pkg(); if(a.g==="ac") return cur>=3; if(a.g==="sb") return cur<=2; if(a.id==="bat") return k.sb; if(a.id==="at5") return k.ac; return true; }
 function renderAddons(){
-  $("#addons").innerHTML=ADDONS.map(a=>`<div class="card addon" data-id="${a.id}"><span class="box">${chkW}</span><div><b>${a.t}</b><span>${a.d}</span></div><div class="p">${a.p?fmt(a.p):'Price at inspection'}</div></div>`).join("");
-  document.querySelectorAll(".addon").forEach(el=>el.onclick=()=>{const id=el.dataset.id;picked.has(id)?picked.delete(id):picked.add(id);el.classList.toggle("on",picked.has(id));totals();});
+  for(let i=0;i<2;i++) ADDONS.forEach(a=>{ if(picked.has(a.id)&&!visAddon(a)) picked.delete(a.id); });
+  $("#addons").innerHTML=ADDONS.filter(visAddon).map(a=>`<div class="card addon ${picked.has(a.id)?'on':''}" data-id="${a.id}"><span class="box">${chkW}</span><div><b>${a.t}</b><span>${a.d}</span></div><div class="p">${a.p?fmt(a.p):'Price at inspection'}</div></div>`).join("");
+  document.querySelectorAll(".addon").forEach(el=>el.onclick=()=>{const id=el.dataset.id, a=ADDONS.find(x=>x.id===id);
+    if(picked.has(id)) picked.delete(id); else { if(a.g) ADDONS.forEach(x=>{ if(x.g===a.g) picked.delete(x.id); }); picked.add(id); }
+    renderAddons(); totals();});
 }
 function totals(){
   const o=OPTS[cur]; const ex=ADDONS.filter(a=>picked.has(a.id));
   const t=o.price+ex.reduce((s,a)=>s+(a.p||0),0); const tbc=ex.some(a=>!a.p);
   $("#tot").textContent=fmt(t)+(tbc?" +":"");
-  $("#totNote").textContent=`Option ${cur}${ex.length?" + "+ex.map(a=>a.t.toLowerCase()).join(", "):""}, inc GST${tbc?" (bird-proof mesh priced at inspection)":""}`;
+  $("#totNote").textContent=`Option ${cur}${ex.length?" + "+ex.map(a=>a.g?a.t.split(":")[0]:a.t).join(" + "):""}, inc GST${tbc?" (bird-proof mesh priced at inspection)":""}`;
   $("#sSys").textContent=`Option ${cur} · ${o.sum}`; $("#sBat").textContent=fmt(o.price);
   $("#sExt").textContent=ex.length?ex.map(a=>a.t+(a.p?` (${fmt(a.p)})`:" (TBC)")).join(", "):"None";
   $("#sTot").textContent=fmt(t)+(tbc?" + bird-proof mesh":"");
@@ -560,7 +565,7 @@ $("#go").onclick=e=>{
   });
 };
 $("#copy").onclick=async()=>{ try{ await navigator.clipboard.writeText($("#conf").textContent); $("#copy").textContent="Copied ✓"; }catch(e){ $("#copy").textContent="Select the text above to copy"; } };
-renderApps(); renderAddons(); setOpt(1);
+renderApps(); window.__rdy=1; renderAddons(); setOpt(1);
 </script>
 <script src="../assets/accept.js?v=12"></script>
 <script src="../assets/brand.js?v=3"></script>
