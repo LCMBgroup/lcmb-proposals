@@ -23,6 +23,30 @@ window.lcmbSendAccept = async function (p) {
   return false;
 };
 
+// ---------- Queensland public holidays (statewide, per qld.gov.au) ----------
+window.LCMB_QLD_HOLIDAYS = [
+  "2026-12-25","2026-12-26","2026-12-28",
+  "2027-01-01","2027-01-26","2027-03-26","2027-03-27","2027-03-28","2027-03-29",
+  "2027-04-26","2027-05-03","2027-10-04","2027-12-25","2027-12-26","2027-12-27","2027-12-28"
+];
+function lcmbSlotDate(sl) {
+  // Prefer the slot's timestamp, read in Brisbane time (UTC+10, no daylight saving).
+  const t = sl && sl.t;
+  let d = null;
+  if (typeof t === "number") d = new Date(t);
+  else if (typeof t === "string" && t) { d = /^\d+$/.test(t) ? new Date(+t) : new Date(t); }
+  if (d && !isNaN(d)) return new Date(d.getTime() + 10 * 3600 * 1000).toISOString().slice(0, 10);
+  // Otherwise read the day label, e.g. "Monday 28 December".
+  const m = String((sl && sl.day) || "").match(/(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?(?:\s+(\d{4}))?/i);
+  if (!m) return "";
+  const mo = "janfebmaraprmayjunjulaugsepoctnovdec".indexOf(m[2].slice(0, 3).toLowerCase()) / 3 + 1;
+  const now = new Date(Date.now() + 10 * 3600 * 1000);
+  let y = m[3] ? +m[3] : now.getUTCFullYear();
+  if (!m[3] && mo < now.getUTCMonth() + 1 - 1) y += 1; // a January slot seen in December
+  return y + "-" + String(mo).padStart(2, "0") + "-" + String(+m[1]).padStart(2, "0");
+}
+function lcmbIsQldHoliday(sl) { const k = lcmbSlotDate(sl); return !!k && window.LCMB_QLD_HOLIDAYS.indexOf(k) >= 0; }
+
 // ---------- Site inspection booking ----------
 (function () {
   const css = `
@@ -54,6 +78,8 @@ window.lcmbSendAccept = async function (p) {
       const u = window.LCMB_ACCEPT_URL + "?type=slots&page=" + encodeURIComponent(p.page) + "&addr=" + encodeURIComponent(p.address || "");
       j = await fetch(u).then(r => r.json());
     } catch (e) { j = null; }
+    // Never offer Queensland public holidays (statewide, from qld.gov.au).
+    if (j && j.slots && j.slots.length) j.slots = j.slots.filter(sl => !lcmbIsQldHoliday(sl));
     if (j && j.booked) { if (lead) lead.textContent = "You're all set."; return fail("Your site inspection is booked for <b>" + j.booked + "</b>.<br>" + phoneLine()); }
     if (!j || !j.ok || !j.slots || !j.slots.length) {
       if (lead) lead.textContent = "Luke has your acceptance.";
