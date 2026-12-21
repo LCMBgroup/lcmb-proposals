@@ -58,6 +58,14 @@ function lcmbSlotDate(sl) {
   if (!m[3] && mo < now.getUTCMonth() + 1 - 1) y += 1; // a January slot seen in December
   return y + "-" + String(mo).padStart(2, "0") + "-" + String(+m[1]).padStart(2, "0");
 }
+// Luke's own days off: no inspections before Mon 4 Jan 2027 (Christmas break), and none while he's away Thu 7 – Sun 17 Jan 2027.
+window.LCMB_BLOCKED = [["0000-01-01", "2027-01-03"], ["2027-01-07", "2027-01-17"]];
+window.LCMB_BOOKING_NOTE = { until: "2027-01-17", text: "Heads up: site inspections restart on Monday 4 January after the Christmas break, and Luke is away from Thursday 7 to Sunday 17 January. The times below already allow for this." };
+function lcmbIsBlocked(sl) { const k = lcmbSlotDate(sl); return !!k && window.LCMB_BLOCKED.some(r => k >= r[0] && k <= r[1]); }
+function lcmbBookingNote() {
+  const n = window.LCMB_BOOKING_NOTE, today = new Date(Date.now() + 10 * 3600 * 1000).toISOString().slice(0, 10);
+  return n && today <= n.until ? '<div class="bnote">' + n.text + '</div>' : "";
+}
 function lcmbIsQldHoliday(sl) { const k = lcmbSlotDate(sl); return !!k && window.LCMB_QLD_HOLIDAYS.indexOf(k) >= 0; }
 
 // ---------- Site inspection booking ----------
@@ -69,6 +77,7 @@ function lcmbIsQldHoliday(sl) { const k = lcmbSlotDate(sl); return !!k && window
   @keyframes ispin{to{transform:rotate(360deg)}}
   .insp .day{font-weight:700;color:#1B3664;font-size:14px;margin:14px 0 8px}
   .insp .times{display:flex;flex-wrap:wrap;gap:8px}
+  .insp .bnote{background:#FFF7E0;border:1px solid #F2D27A;color:#5A4500;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.45;margin:4px 0 12px;text-align:left}
   .insp .tb{border:1.5px solid #c9d2e3;background:#fff;border-radius:999px;padding:9px 14px;font:inherit;font-size:14.5px;cursor:pointer;color:#1f1f1f}
   .insp .tb.on{background:#1B3664;border-color:#1B3664;color:#fff}
   .insp .go{display:block;width:100%;margin-top:18px}
@@ -92,13 +101,13 @@ function lcmbIsQldHoliday(sl) { const k = lcmbSlotDate(sl); return !!k && window
       j = await fetch(u).then(r => r.json());
     } catch (e) { j = null; }
     // Never offer Queensland public holidays (statewide, from qld.gov.au).
-    if (j && j.slots && j.slots.length) j.slots = j.slots.filter(sl => !lcmbIsQldHoliday(sl));
+    if (j && j.slots && j.slots.length) j.slots = j.slots.filter(sl => !lcmbIsQldHoliday(sl) && !lcmbIsBlocked(sl));
     if (j && j.booked) { if (lead) lead.textContent = "You're all set."; return fail("Your site inspection is booked for <b>" + j.booked + "</b>.<br>" + phoneLine()); }
     if (!j || !j.ok || !j.slots || !j.slots.length) {
       if (lead) lead.textContent = "Luke has your acceptance.";
-      return fail("He'll be in touch shortly to book your site inspection.<br>" + phoneLine());
+      return fail(lcmbBookingNote() + "He'll be in touch shortly to book your site inspection.<br>" + phoneLine());
     }
-    box.innerHTML = "";
+    box.innerHTML = lcmbBookingNote();
     let pick = null;
     const go = el("button", { className: "btn go", disabled: true }, "Pick a window above");
     const days = {};
