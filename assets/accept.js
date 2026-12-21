@@ -61,6 +61,32 @@ function lcmbSlotDate(sl) {
 // Luke's own days off: no inspections before Mon 4 Jan 2027 (Christmas break), and none while he's away Thu 7 – Sun 17 Jan 2027.
 window.LCMB_BLOCKED = [["0000-01-01", "2027-01-03"], ["2027-01-07", "2027-01-17"]];
 window.LCMB_BOOKING_NOTE = { until: "2027-01-17", text: "Heads up: site inspections restart on Monday 4 January after the Christmas break, and Luke is away from Thursday 7 to Sunday 17 January. The times below already allow for this." };
+// Luke's own inspection windows, added even when the booking system doesn't list those days yet:
+// Mon 4 Jan and Tue 5 Jan 2027 any time (2-hour windows), Wed 6 Jan 2027 6:30–8:30 am only.
+window.LCMB_EXTRA_DAYS = [
+  { date: "2027-01-04", label: "Mon 4 Jan", starts: ["06:30", "08:00", "09:00", "10:00", "11:00", "13:00"] },
+  { date: "2027-01-05", label: "Tue 5 Jan", starts: ["06:30", "08:00", "09:00", "10:00", "11:00", "13:00"] },
+  { date: "2027-01-06", label: "Wed 6 Jan", starts: ["06:30"] }
+];
+function lcmbWin(hhmm) {
+  const [h, m] = hhmm.split(":").map(Number), e = h + 2;
+  const f = (H, M) => ((H + 11) % 12 + 1) + ":" + String(M).padStart(2, "0");
+  return f(h, m) + "–" + f(e, m) + (e < 12 ? " am" : " pm");
+}
+function lcmbAddExtraDays(slots) {
+  const now = Date.now(), have = new Set(slots.map(s => +s.t)), out = slots.slice();
+  window.LCMB_EXTRA_DAYS.forEach(d => {
+    const listed = slots.filter(s => lcmbSlotDate(s) === d.date);
+    d.starts.forEach(st => {
+      const t = Date.parse(d.date + "T" + st + ":00+10:00");
+      if (t > now + 12 * 3600 * 1000 && !have.has(t) && !listed.some(s => lcmbWin(st) === s.time))
+        out.push({ t: t, day: d.label, time: lcmbWin(st) });
+    });
+    // On a day Luke set himself, only keep the windows he chose.
+    for (let i = out.length - 1; i >= 0; i--) if (lcmbSlotDate(out[i]) === d.date && !d.starts.some(st => Date.parse(d.date + "T" + st + ":00+10:00") === +out[i].t)) out.splice(i, 1);
+  });
+  return out.sort((a, b) => +a.t - +b.t);
+}
 function lcmbIsBlocked(sl) { const k = lcmbSlotDate(sl); return !!k && window.LCMB_BLOCKED.some(r => k >= r[0] && k <= r[1]); }
 function lcmbBookingNote() {
   const n = window.LCMB_BOOKING_NOTE, today = new Date(Date.now() + 10 * 3600 * 1000).toISOString().slice(0, 10);
@@ -101,7 +127,7 @@ function lcmbIsQldHoliday(sl) { const k = lcmbSlotDate(sl); return !!k && window
       j = await fetch(u).then(r => r.json());
     } catch (e) { j = null; }
     // Never offer Queensland public holidays (statewide, from qld.gov.au).
-    if (j && j.slots && j.slots.length) j.slots = j.slots.filter(sl => !lcmbIsQldHoliday(sl) && !lcmbIsBlocked(sl));
+    if (j && j.ok && !j.booked) j.slots = lcmbAddExtraDays(j.slots || []).filter(sl => !lcmbIsQldHoliday(sl) && !lcmbIsBlocked(sl));
     if (j && j.booked) { if (lead) lead.textContent = "You're all set."; return fail("Your site inspection is booked for <b>" + j.booked + "</b>.<br>" + phoneLine()); }
     if (!j || !j.ok || !j.slots || !j.slots.length) {
       if (lead) lead.textContent = "Luke has your acceptance.";
