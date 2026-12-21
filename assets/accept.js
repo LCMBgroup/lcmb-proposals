@@ -4,6 +4,19 @@ window.lcmbSendAccept = async function (p) {
   if (/__ACCEPT_URL__/.test(window.LCMB_ACCEPT_URL)) return false; // not switched on yet: use the email button
   const em = document.getElementById("em");
   if (em && em.value && !p.email) p.email = em.value;
+  // Send the whole system (solar + battery + equipment), not just the battery size label.
+  try {
+    const o = (typeof OPTS !== "undefined" && typeof cur !== "undefined") ? OPTS[cur] : null;
+    if (o) {
+      const what = o.sum || o.name || "";
+      if (what) p.option = "Option " + cur + " – " + what + (o.cap && what.indexOf(o.cap) < 0 ? " (" + o.cap + ")" : "");
+      if (o.list && o.list.length) {
+        const inc = o.list.map(x => String(x).replace(/<[^>]*>/g, "")).join("; ");
+        p.system = inc;
+        p.extras = (p.extras && p.extras !== "None" ? p.extras + " | " : "") + "Includes: " + inc;
+      }
+    }
+  } catch (e) {}
   try { if (localStorage.getItem("lcmb_fin_" + location.pathname)) p.finance = "Wants Brighte finance"; } catch (e) {}
   for (let i = 0; i < 2; i++) {
     const ctl = new AbortController();
