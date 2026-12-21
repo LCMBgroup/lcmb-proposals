@@ -56,3 +56,5 @@
   function go() { build(); brandBits(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
+// Premium bars on quotes that compare battery brands.
+(function () { var s = document.createElement("script"); s.src = "../assets/premium-bars.js?v=1"; document.body ? document.body.appendChild(s) : document.head.appendChild(s); })();
