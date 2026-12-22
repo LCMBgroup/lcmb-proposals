@@ -11,8 +11,8 @@
   html,body{margin:0;height:100%;background:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1f1f1f}
   body{display:flex;flex-direction:column;height:100dvh}
   .bar{flex:0 0 auto;background:#fff;border-bottom:1px solid #e3e7ef;box-shadow:0 2px 10px rgba(27,54,100,.08);position:relative;z-index:2}
-  .tabs{display:flex;gap:6px;max-width:960px;margin:0 auto;padding:8px 8px}
-  .tabs button{flex:1 1 0;min-width:0;border:1.5px solid #d4dbe8;background:#f5f7fb;color:var(--brand);border-radius:12px;padding:8px 6px;font:inherit;cursor:pointer;text-align:center;line-height:1.2}
+  .tabs{display:flex;gap:5px;max-width:960px;margin:0 auto;padding:8px 8px}
+  .tabs button{flex:1 1 0;min-width:0;border:1.5px solid #d4dbe8;background:#f5f7fb;color:var(--brand);border-radius:12px;padding:8px 3px;font:inherit;cursor:pointer;text-align:center;line-height:1.2}
   .tabs button b{display:block;font-size:14px;font-weight:700}
   .tabs button span{display:block;font-size:11.5px;opacity:.8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -29,7 +29,8 @@
   <div class="tabs" role="tablist" aria-label="Your quote options">
     <button role="tab" data-tab="1" aria-selected="true" class="on"><b>Option 1</b><span>Solar &amp; battery</span></button>
     <button role="tab" data-tab="2" aria-selected="false"><b>Option 2</b><span>Solar &amp; battery</span></button>
-    <button role="tab" data-tab="3" aria-selected="false"><b>Option 3</b><span>Ducted air con</span></button>
+    <button role="tab" data-tab="3" aria-selected="false"><b>Option 3</b><span>Daikin ducted</span></button>
+    <button role="tab" data-tab="4" aria-selected="false"><b>Option 4</b><span>Fujitsu ducted</span></button>
   </div>
 </div>
 <div class="frames">
@@ -41,7 +42,7 @@
   var AC_SRC="../ac-farhan-desai-f44f/";
   var fSolar=document.getElementById("fSolar"), fAc=document.getElementById("fAc");
   var tabs=[].slice.call(document.querySelectorAll(".tabs button"));
-  var cur=0, solarOpt=1;
+  var cur=0, solarOpt=1, acOpt=3;
 
   // Each quote page keeps its own tracking. Only the quote on screen counts as being viewed.
   function setVisible(frame,visible){
@@ -52,6 +53,9 @@
       d.dispatchEvent(new Event("visibilitychange"));
     }catch(e){}
   }
+  function applyAcOpt(){
+    try{ if(fAc.contentWindow.setOpt) fAc.contentWindow.setOpt(acOpt); }catch(e){}
+  }
   function applySolarOpt(){
     try{ if(fSolar.contentWindow.setOpt) fSolar.contentWindow.setOpt(solarOpt); }catch(e){}
   }
@@ -59,12 +63,17 @@
     tabs.forEach(function(b){var on=+b.dataset.tab===n; b.classList.toggle("on",on); b.setAttribute("aria-selected",on?"true":"false");});
   }
   function show(n,fromFrame){
-    if(n<1||n>3) n=1;
+    if(n<1||n>4) n=1;
     var prev=cur; cur=n; mark(n);
-    if(n===3){
+    if(n>=3){
+      acOpt=n;
       if(!fAc.getAttribute("src")) fAc.setAttribute("src",AC_SRC);
       fAc.hidden=false; fSolar.hidden=true;
       setVisible(fSolar,false); setVisible(fAc,true);
+      if(!fromFrame){
+        applyAcOpt();
+        if(prev!==n && prev>=3){ try{ fAc.contentWindow.scrollTo(0,0); }catch(e){} }
+      }
     }else{
       solarOpt=n;
       fSolar.hidden=false; fAc.hidden=true;
@@ -79,7 +88,7 @@
   tabs.forEach(function(b){ b.addEventListener("click",function(){ show(+b.dataset.tab); }); });
 
   fSolar.addEventListener("load",function(){
-    setVisible(fSolar,cur!==3);
+    setVisible(fSolar,cur<3);
     applySolarOpt();
     // Keep the tabs in step if Option 1 or 2 is picked inside the quote itself
     try{
@@ -90,20 +99,19 @@
     }catch(e){}
   });
   fAc.addEventListener("load",function(){
-    setVisible(fAc,cur===3);
-    // On this page the ducted quote is Option 3
+    setVisible(fAc,cur>=3);
+    applyAcOpt();
     try{
-      var tag=fAc.contentDocument.getElementById("oTag");
-      if(tag){
-        var fix=function(){ if(/^OPTION 1\b/.test(tag.textContent)) tag.textContent=tag.textContent.replace(/^OPTION 1/,"OPTION 3"); };
-        fix(); new fAc.contentWindow.MutationObserver(fix).observe(tag,{childList:true,characterData:true,subtree:true});
-      }
+      fAc.contentDocument.addEventListener("click",function(e){
+        var t=e.target.closest&&e.target.closest("[data-opt]");
+        if(t){ var n=+t.dataset.opt; if(n===3||n===4){ acOpt=n; show(n,true); } }
+      },true);
     }catch(e){}
   });
-  document.addEventListener("visibilitychange",function(){ setVisible(fSolar,cur!==3); setVisible(fAc,cur===3); });
+  document.addEventListener("visibilitychange",function(){ setVisible(fSolar,cur<3); setVisible(fAc,cur>=3); });
 
   var start=parseInt((location.hash||"").replace("#",""),10);
-  show(start>=1&&start<=3?start:1);
+  show(start>=1&&start<=4?start:1);
 })();
 </script>
 </body>
