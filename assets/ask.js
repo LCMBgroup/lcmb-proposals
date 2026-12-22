@@ -46,7 +46,7 @@
       else if (m.from === "instant") h += '<div class="who">Instant answer · from Luke\'s past answers</div><div class="msg luke inst"><span class="tag">INSTANT ANSWER</span>' + esc(m.text) + '<div class="acts"><button>That answers it 👍</button><button>Ask Luke anyway</button></div></div>';
       else h += '<div class="who">Luke Muir · ' + esc(m.when) + '</div><div class="msg luke">' + esc(m.text) + "</div>";
     });
-    if (thread.length && thread[thread.length - 1].from === "me") h += '<div class="wait">✓ Sent to Luke. He usually replies within a few hours, and you\'ll get an email when he does.</div>';
+    if (thread.length && thread[thread.length - 1].from === "me") h += '<div class="wait">✓ Sent to Luke. He usually replies within 30 minutes, and you\'ll get an email when he does.</div>';
     b.innerHTML = h;
     b.querySelectorAll(".chip").forEach(c => c.onclick = () => { panel.querySelector("textarea").value = c.textContent; panel.querySelector("textarea").focus(); });
     b.scrollTop = b.scrollHeight;
@@ -56,7 +56,7 @@
     const btn = Object.assign(document.createElement("button"), { id: "askBtn", type: "button" });
     btn.innerHTML = '<span class="dot"></span>Ask a question';
     const panel = Object.assign(document.createElement("div"), { id: "askPanel" });
-    panel.innerHTML = '<div class="hd"><img src="../assets/luke.png" alt="Luke Muir"><div><b>Ask Luke</b><small>Owner, LCMB Group · usually replies within a few hours</small></div><button class="x" aria-label="Close">×</button></div>' +
+    panel.innerHTML = '<div class="hd"><img src="../assets/luke.png" alt="Luke Muir"><div><b>Ask Luke</b><small>Owner - LCMB Group | Usually replies within 30 minutes</small></div><button class="x" aria-label="Close">×</button></div>' +
       '<div class="body"></div><div class="ft"><textarea placeholder="Type your question…"></textarea><button class="send">Send</button></div>' +
       '<div class="note">Goes straight to Luke. Your questions and his answers are saved on this quote page.</div>';
     document.body.appendChild(btn); document.body.appendChild(panel);
