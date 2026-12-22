@@ -58,3 +58,8 @@
 })();
 // Premium bars on quotes that compare battery brands.
 (function () { var s = document.createElement("script"); s.src = "../assets/premium-bars.js?v=1"; document.body ? document.body.appendChild(s) : document.head.appendChild(s); })();
+// "Ask a question" on solar and battery quotes.
+(function () {
+  if (window.__lcmbAsk || !/solar|battery/i.test(document.title) || !document.getElementById("nm")) return;
+  var s = document.createElement("script"); s.src = "../assets/ask.js?v=4"; (document.body || document.head).appendChild(s);
+})();

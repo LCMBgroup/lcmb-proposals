@@ -3,6 +3,7 @@
 // and the conversation is saved against this quote so it shows here every time the customer opens the link.
 // Later, answers Luke has already given to common questions are offered instantly ("Instant answer").
 (function () {
+  if (window.__lcmbAsk) return; window.__lcmbAsk = true;
   const NAVY = "#1B3664", BLUE = "#3BA0F2";
   const URL_ = window.LCMB_ASK_URL || "https://script.google.com/macros/s/AKfycby-7vkvcqHavz517qd8Jxo0TUrvDT0i_8TLykYyiyQuEjh1h6M8Q6eTDB0blO1o6gua_g/exec";
   const LIVE = !window.LCMB_ASK_DEMO_REPLY || /[?&]live=1/.test(location.search);
