@@ -4,6 +4,26 @@
 // Later, answers Luke has already given to common questions are offered instantly ("Instant answer").
 (function () {
   const NAVY = "#1B3664", BLUE = "#3BA0F2";
+  const URL_ = window.LCMB_ASK_URL || "https://script.google.com/macros/s/AKfycby-7vkvcqHavz517qd8Jxo0TUrvDT0i_8TLykYyiyQuEjh1h6M8Q6eTDB0blO1o6gua_g/exec";
+  const LIVE = !window.LCMB_ASK_DEMO_REPLY || /[?&]live=1/.test(location.search);
+  const PAGE = location.origin + location.pathname;
+  function when(v) {
+    const d = new Date(v); if (isNaN(d)) return "";
+    const b = new Date(d.getTime() + 10 * 3600 * 1000), days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    let h = b.getUTCHours(), m = String(b.getUTCMinutes()).padStart(2, "0"), ap = h < 12 ? "am" : "pm"; h = (h + 11) % 12 + 1;
+    return days[b.getUTCDay()] + " " + b.getUTCDate() + " " + mon[b.getUTCMonth()] + ", " + h + ":" + m + ap;
+  }
+  async function load() {
+    try {
+      const j = await fetch(URL_ + "?type=thread&page=" + encodeURIComponent(PAGE)).then(r => r.json());
+      const out = [];
+      (j.items || []).forEach(it => {
+        out.push({ from: "me", text: it.question, when: when(it.asked) });
+        if (it.answer) out.push({ from: "luke", text: it.answer, when: when(it.answered) });
+      });
+      return out;
+    } catch (e) { return null; }
+  }
   const css = `
   #askBtn{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;background:${NAVY};color:#fff;border:0;border-radius:999px;padding:13px 18px 13px 14px;font:600 15px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(27,54,100,.35);cursor:pointer}
   #askBtn .dot{width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
@@ -60,13 +80,33 @@
       '<div class="body"></div><div class="ft"><textarea placeholder="Type your question…"></textarea><button class="send">Send</button></div>' +
       '<div class="note">Goes straight to Luke. Your questions and his answers are saved on this quote page.</div>';
     document.body.appendChild(btn); document.body.appendChild(panel);
-    const thread = (window.LCMB_ASK_DEMO || []).slice();
-    if (thread.some(m => m.from !== "me")) btn.innerHTML += '<span class="badge">1 new</span>';
-    btn.onclick = () => { panel.classList.add("open"); btn.style.display = "none"; render(panel, thread); };
+    let thread = (window.LCMB_ASK_DEMO || []).slice(), poll = null;
+    const refresh = async () => { const t = await load(); if (t && t.length >= thread.length) { const changed = JSON.stringify(t) !== JSON.stringify(thread); thread = t; if (changed && panel.classList.contains("open")) render(panel, thread); } return thread; };
+    if (LIVE) refresh().then(t => {
+      const answers = t.filter(m => m.from === "luke").length;
+      let seen = 0; try { seen = +localStorage.getItem("lcmbAskSeen:" + PAGE) || 0; } catch (e) {}
+      if (answers > seen) btn.innerHTML += '<span class="badge">' + (answers - seen) + ' new</span>';
+    });
+    else if (thread.some(m => m.from !== "me")) btn.innerHTML += '<span class="badge">1 new</span>';
+    btn.onclick = () => {
+      panel.classList.add("open"); btn.style.display = "none"; render(panel, thread);
+      try { localStorage.setItem("lcmbAskSeen:" + PAGE, String(thread.filter(m => m.from === "luke").length)); } catch (e) {}
+      const b = btn.querySelector(".badge"); if (b) b.remove();
+      if (LIVE && !poll) poll = setInterval(() => { if (panel.classList.contains("open")) refresh(); }, 30000);
+    };
     panel.querySelector(".x").onclick = () => { panel.classList.remove("open"); btn.style.display = ""; };
     panel.querySelector(".send").onclick = () => {
       const ta = panel.querySelector("textarea"), q = ta.value.trim(); if (!q) return;
       thread.push({ from: "me", text: q, when: "just now" }); ta.value = ""; render(panel, thread);
+      if (LIVE) {
+        const nm = document.getElementById("nm"), em = document.getElementById("em");
+        fetch(URL_, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type: "ask", page: PAGE, name: nm ? nm.value : "", email: em ? em.value : "", question: q }) })
+          .then(r => r.json()).then(r => { if (!r || !r.ok) throw 0; })
+          .catch(() => { thread.push({ from: "luke", text: "Sorry, that didn't send. Please try again, or call Luke on 0483 927 024.", when: "" }); render(panel, thread); });
+        try { window.lcmbTrack && window.lcmbTrack("question asked"); } catch (e) {}
+        return;
+      }
       // LIVE VERSION: POST {page, name, email, question} to the Q&A service, which saves it and alerts Luke.
       if (window.LCMB_ASK_DEMO_REPLY) setTimeout(() => { thread.push({ from: "luke", text: "Thanks for the question. (Demo: this is where Luke's reply appears, and it stays saved on this page.)", when: "just now" }); render(panel, thread); }, 4000);
     };
