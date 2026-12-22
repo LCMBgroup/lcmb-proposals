@@ -59,6 +59,20 @@
   #askPanel .ft{border-top:1px solid #E5EAF1;padding:10px;display:flex;gap:8px;background:#fff}
   #askPanel textarea{flex:1;resize:none;border:1px solid #D5DEEA;border-radius:12px;padding:10px;font:14px/1.4 Inter,system-ui,sans-serif;height:44px}
   #askPanel .send{background:${BLUE};color:#fff;border:0;border-radius:12px;padding:0 14px;font-weight:700;cursor:pointer}
+  #askPanel .lbl{font-size:11.5px;font-weight:700;letter-spacing:.5px;color:#6b7280;text-transform:uppercase;margin:14px 2px 7px}
+  #askPanel .chips{flex-direction:column;align-items:stretch}
+  #askPanel .chip{text-align:left;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:8px;box-shadow:0 1px 2px rgba(16,32,64,.06);transition:background .15s,border-color .15s}
+  #askPanel .chip:after{content:"›";color:${BLUE};font-size:18px;line-height:1}
+  #askPanel .chip:hover{background:#EEF6FF;border-color:${BLUE}}
+  #askPanel .typing{display:inline-flex;gap:4px;padding:12px 14px}
+  #askPanel .typing i{width:7px;height:7px;border-radius:50%;background:#9AA6B8;animation:lcmbDot 1s infinite}
+  #askPanel .typing i:nth-child(2){animation-delay:.15s}#askPanel .typing i:nth-child(3){animation-delay:.3s}
+  @keyframes lcmbDot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  #askPanel .send{display:flex;align-items:center;gap:6px}
+  #askTease{position:fixed;right:18px;bottom:122px;z-index:60;max-width:min(290px,calc(100vw - 36px));background:#fff;color:#1f2937;border-radius:16px 16px 4px 16px;padding:12px 34px 12px 14px;font:14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(16,32,64,.25);cursor:pointer;animation:lcmbPop .35s ease-out}
+  #askTease b{color:${NAVY}}
+  #askTease .tx2{position:absolute;top:6px;right:8px;border:0;background:none;color:#8a94a6;font-size:18px;cursor:pointer}
+  @keyframes lcmbPop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
   #askPanel .note{font-size:11.5px;color:#8a94a6;text-align:center;padding:0 10px 10px;background:#fff}
   `;
   // Luke's own answers to the starter questions (22 Dec 2026). Shown instantly when a customer taps one.
@@ -91,7 +105,7 @@
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
   function render(panel, thread) {
     const b = panel.querySelector(".body");
-    let h = '<p class="intro">Got a question about your quote? Ask it here. Luke reads every one and answers personally, and your questions and answers stay saved on this page.</p>';
+    let h = '<div class="who">Luke Muir · Owner</div><div class="msg luke">I\'m Luke, the owner of LCMB Group 👋 Got a question about the system, the install or the price? Tap one below for a quick answer, or type your own and it comes straight to me.</div>';
     const asked = thread.filter(m => m.from === "me").map(m => m.text);
     const left = ["Will the battery fit where I want it?", "How long does the install take?", "Can I add more panels later?", "What happens in a blackout?"].filter(q => asked.indexOf(q) < 0);
     thread.forEach(m => {
@@ -99,11 +113,13 @@
       else if (m.from === "instant") h += '<div class="who">Instant answer · from Luke\'s past answers</div><div class="msg luke inst"><span class="tag">INSTANT ANSWER</span>' + esc(m.text) + '<div class="acts"><button>That answers it 👍</button><button>Ask Luke anyway</button></div></div>';
       else h += '<div class="who">Luke Muir · ' + esc(m.when) + '</div><div class="msg luke">' + esc(m.text) + "</div>";
     });
-    if (left.length) h += '<div class="chips" style="margin-top:10px">' + left.map(q => '<button class="chip">' + q + "</button>").join("") + "</div>";
-    if (thread.length && thread[thread.length - 1].from === "me") h += '<div class="wait">✓ Sent to Luke. He usually replies within 30 minutes, and you\'ll get an email when he does.</div>';
+    if (panel._typing) h += '<div class="who">Luke Muir</div><div class="msg luke typing"><i></i><i></i><i></i></div>';
+    else if (left.length) h += '<div class="lbl">' + (asked.length ? "More common questions" : "Common questions") + '</div><div class="chips">' + left.map(q => '<button class="chip">' + q + "</button>").join("") + "</div>";
+    if (!panel._typing && thread.length && thread[thread.length - 1].from === "me") h += '<div class="wait">✓ Sent to Luke. He usually replies within 30 minutes, and you\'ll get an email when he does.</div>';
     b.innerHTML = h;
     b.querySelectorAll(".chip").forEach(c => c.onclick = () => panel._chip ? panel._chip(c.textContent) : null);
-    b.scrollTop = b.scrollHeight;
+    const last = b.querySelectorAll(".msg"); const lm = last[last.length - 1];
+    b.scrollTop = (thread.length && lm && !panel._typing && thread[thread.length - 1].from !== "me") ? Math.max(0, lm.offsetTop - b.offsetTop - 70) : b.scrollHeight;
   }
   function init() {
     document.head.appendChild(Object.assign(document.createElement("style"), { textContent: css }));
@@ -114,7 +130,7 @@
     btn.setAttribute("aria-label", "Ask a question");
     const panel = Object.assign(document.createElement("div"), { id: "askPanel" });
     panel.innerHTML = '<div class="hd"><img src="../assets/luke.png" alt="Luke Muir"><div><b>Ask Luke</b><small>Owner - LCMB Group | Usually replies within 30 minutes</small></div><button class="x" aria-label="Close">×</button></div>' +
-      '<div class="body"></div><div class="ft"><textarea placeholder="Type your question…"></textarea><button class="send">Send</button></div>' +
+      '<div class="body"></div><div class="ft"><textarea placeholder="Type your question…"></textarea><button class="send" aria-label="Send">Send <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button></div>' +
       '<div class="note">Goes straight to Luke. Your questions and his answers are saved on this quote page.</div>';
     document.body.appendChild(btn); document.body.appendChild(panel);
     let thread = (window.LCMB_ASK_DEMO || []).slice(), poll = null;
@@ -138,8 +154,9 @@
       const first = ((nm && nm.value) || "").trim().split(" ")[0] || "there";
       const greeted = thread.some(m => m.from !== "me");
       const ans = (greeted ? "" : "Hey " + first + ", thanks for viewing the quote. ") + make() + "\n\nCheers, Luke";
-      thread.push({ from: "me", text: q, when: "just now" }, { from: "luke", text: ans, when: "just now" });
-      render(panel, thread);
+      thread.push({ from: "me", text: q, when: "just now" });
+      panel._typing = true; render(panel, thread);
+      setTimeout(() => { panel._typing = false; thread.push({ from: "luke", text: ans, when: "just now" }); render(panel, thread); }, 1300);
       if (LIVE) fetch(URL_, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ type: "faq", page: PAGE, name: nm ? nm.value : "", email: em ? em.value : "", question: q, answer: ans }) }).catch(() => {});
     };
@@ -158,6 +175,19 @@
       // LIVE VERSION: POST {page, name, email, question} to the Q&A service, which saves it and alerts Luke.
       if (window.LCMB_ASK_DEMO_REPLY) setTimeout(() => { thread.push({ from: "luke", text: "Thanks for the question. (Demo: this is where Luke's reply appears, and it stays saved on this page.)", when: "just now" }); render(panel, thread); }, 4000);
     };
+    panel.querySelector("textarea").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); panel.querySelector(".send").click(); } });
+    // friendly nudge after a little while on the quote, once per visit, only if they haven't opened the chat
+    let opened = false; const oc = btn.onclick; btn.onclick = () => { opened = true; const t = document.getElementById("askTease"); if (t) t.remove(); oc(); };
+    let teased = false; try { teased = sessionStorage.getItem("lcmbTease:" + PAGE) === "1"; } catch (e) {}
+    if (!teased && !window.LCMB_ASK_OPEN) setTimeout(() => {
+      if (opened || panel.classList.contains("open") || thread.length) return;
+      const nm = document.getElementById("nm"); const first = ((nm && nm.value) || "").trim().split(" ")[0];
+      const t = Object.assign(document.createElement("div"), { id: "askTease" });
+      t.innerHTML = '<button class="tx2" aria-label="Close">×</button><b>' + (first ? "Hi " + esc(first) + " 👋" : "Hi there 👋") + '</b><br>Any questions about your quote? I\'m happy to help. Tap here to ask.';
+      t.onclick = e => { if (e.target.classList.contains("tx2")) { t.remove(); return; } btn.click(); };
+      document.body.appendChild(t);
+      try { sessionStorage.setItem("lcmbTease:" + PAGE, "1"); } catch (e) {}
+    }, window.LCMB_TEASE_MS || 15000);
     if (window.LCMB_ASK_OPEN) btn.click();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
