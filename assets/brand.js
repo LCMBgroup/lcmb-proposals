@@ -61,5 +61,5 @@
 // "Ask a question" on solar and battery quotes.
 (function () {
   if (window.__lcmbAsk || !/solar|battery/i.test(document.title) || !document.getElementById("nm")) return;
-  var s = document.createElement("script"); s.src = "../assets/ask.js?v=5"; (document.body || document.head).appendChild(s);
+  var s = document.createElement("script"); s.src = "../assets/ask.js?v=6"; (document.body || document.head).appendChild(s);
 })();

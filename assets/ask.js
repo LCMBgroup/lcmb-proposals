@@ -26,9 +26,15 @@
     } catch (e) { return null; }
   }
   const css = `
-  #askBtn{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:8px;background:${NAVY};color:#fff;border:0;border-radius:999px;padding:13px 18px 13px 14px;font:600 15px/1 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(27,54,100,.35);cursor:pointer}
-  #askBtn .dot{width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
-  #askBtn .badge{background:${BLUE};border-radius:999px;font-size:12px;padding:3px 7px;margin-left:2px}
+  #askBtn{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:12px;width:min(320px,calc(100vw - 28px));background:#fff;color:#1f2937;border:0;border-radius:18px;padding:12px 14px;font-family:Inter,system-ui,sans-serif;text-align:left;box-shadow:0 12px 34px rgba(16,32,64,.28);cursor:pointer;border-top:4px solid ${BLUE}}
+  #askBtn .av{position:relative;flex:none}
+  #askBtn .av img{width:50px;height:50px;border-radius:50%;object-fit:cover;display:block;border:2px solid #E5EAF1}
+  #askBtn .dot{position:absolute;right:1px;bottom:2px;width:12px;height:12px;border-radius:50%;background:#22C55E;border:2px solid #fff}
+  #askBtn .tx{flex:1;min-width:0;line-height:1.25}
+  #askBtn .tx b{display:block;font-size:15.5px;color:${NAVY}}
+  #askBtn .tx span{display:block;font-size:12.5px;color:#5A6577;margin-top:3px}
+  #askBtn .ic{flex:none;width:42px;height:42px;border-radius:50%;background:${NAVY};display:flex;align-items:center;justify-content:center}
+  #askBtn .badge{position:absolute;top:-9px;right:12px;background:#EF4444;color:#fff;border-radius:999px;font-size:12px;font-weight:700;padding:3px 8px}
   #askPanel{text-align:left;position:fixed;right:16px;bottom:16px;z-index:61;width:min(380px,calc(100vw - 24px));max-height:min(640px,calc(100vh - 32px));display:none;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(16,32,64,.28);overflow:hidden;font-family:Inter,system-ui,sans-serif}
   #askPanel.open{display:flex}
   #askPanel .hd{background:${NAVY};color:#fff;padding:14px 16px;display:flex;gap:11px;align-items:center}
@@ -102,7 +108,10 @@
   function init() {
     document.head.appendChild(Object.assign(document.createElement("style"), { textContent: css }));
     const btn = Object.assign(document.createElement("button"), { id: "askBtn", type: "button" });
-    btn.innerHTML = '<span class="dot"></span>Ask a question';
+    btn.innerHTML = '<span class="av"><img src="../assets/luke.png" alt=""><span class="dot"></span></span>' +
+      '<span class="tx"><b>Questions about your quote?</b><span>Ask Luke · usually replies within 30 minutes</span></span>' +
+      '<span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>';
+    btn.setAttribute("aria-label", "Ask a question");
     const panel = Object.assign(document.createElement("div"), { id: "askPanel" });
     panel.innerHTML = '<div class="hd"><img src="../assets/luke.png" alt="Luke Muir"><div><b>Ask Luke</b><small>Owner - LCMB Group | Usually replies within 30 minutes</small></div><button class="x" aria-label="Close">×</button></div>' +
       '<div class="body"></div><div class="ft"><textarea placeholder="Type your question…"></textarea><button class="send">Send</button></div>' +
