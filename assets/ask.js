@@ -55,21 +55,48 @@
   #askPanel .send{background:${BLUE};color:#fff;border:0;border-radius:12px;padding:0 14px;font-weight:700;cursor:pointer}
   #askPanel .note{font-size:11.5px;color:#8a94a6;text-align:center;padding:0 10px 10px;background:#fff}
   `;
+  // Luke's own answers to the starter questions (22 Dec 2026). Shown instantly when a customer taps one.
+  function brandsOnQuote() {
+    const out = [];
+    try {
+      Object.keys(OPTS).forEach(k => {
+        const o = OPTS[k], t = [o.inv, o.name, o.tag, (o.list || []).join(" ")].join(" ");
+        [["Sigenergy", /sigen/i], ["GoodWe", /goodwe/i], ["FoxESS", /fox/i], ["Sungrow", /sungrow/i]].forEach(([b, r]) => { if (r.test(t) && out.indexOf(b) < 0) out.push(b); });
+      });
+    } catch (e) {}
+    return out;
+  }
+  const BACKUP = {
+    Sigenergy: "With Sigenergy, it switches over to the battery automatically in a blackout.",
+    GoodWe: "With GoodWe, it switches over to the battery automatically, as long as your changeover switch is set to backup.",
+    FoxESS: "With FoxESS, the backup is a manual changeover, so in a blackout you flick the changeover switch across to run from the battery.",
+    Sungrow: "With Sungrow, I'll go through exactly how the backup switches over with you at the site inspection."
+  };
+  const FAQ = {
+    "Will the battery fit where I want it?": () => "Where the battery goes is always confirmed at the free site inspection. We usually install them inside the garage or outside. In a garage they need bollards and a smoke alarm. Outside they need an awning, have to be at least 600mm away from any window or doorway, and can't go in an entry.",
+    "How long does the install take?": () => "The crew arrives at 6:30am, and depending on the size of the job they're usually finished between 2:30 and 4:30pm.",
+    "Can I add more panels later?": () => "Yes, usually you can. We install an inverter big enough to add more panels in the future, but check with me first and I'll give you the exact amount we can add.",
+    "What happens in a blackout?": () => {
+      const b = brandsOnQuote();
+      const lines = b.map(x => BACKUP[x]).filter(Boolean);
+      return (lines.length ? (lines.length > 1 ? "It depends on the system you go with. " : "") + lines.join(" ") : "It depends on the system you go with, and I'll go through exactly how the backup works with you at the site inspection.");
+    }
+  };
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
   function render(panel, thread) {
     const b = panel.querySelector(".body");
     let h = '<p class="intro">Got a question about your quote? Ask it here. Luke reads every one and answers personally, and your questions and answers stay saved on this page.</p>';
-    if (!thread.length) {
-      h += '<div class="chips">' + ["Will the battery fit where I want it?", "How long does the install take?", "Can I add more panels later?", "What happens in a blackout?"].map(q => '<button class="chip">' + q + "</button>").join("") + "</div>";
-    }
+    const asked = thread.filter(m => m.from === "me").map(m => m.text);
+    const left = ["Will the battery fit where I want it?", "How long does the install take?", "Can I add more panels later?", "What happens in a blackout?"].filter(q => asked.indexOf(q) < 0);
     thread.forEach(m => {
       if (m.from === "me") h += '<div class="who r">You · ' + esc(m.when) + '</div><div class="msg me">' + esc(m.text) + "</div>";
       else if (m.from === "instant") h += '<div class="who">Instant answer · from Luke\'s past answers</div><div class="msg luke inst"><span class="tag">INSTANT ANSWER</span>' + esc(m.text) + '<div class="acts"><button>That answers it 👍</button><button>Ask Luke anyway</button></div></div>';
       else h += '<div class="who">Luke Muir · ' + esc(m.when) + '</div><div class="msg luke">' + esc(m.text) + "</div>";
     });
+    if (left.length) h += '<div class="chips" style="margin-top:10px">' + left.map(q => '<button class="chip">' + q + "</button>").join("") + "</div>";
     if (thread.length && thread[thread.length - 1].from === "me") h += '<div class="wait">✓ Sent to Luke. He usually replies within 30 minutes, and you\'ll get an email when he does.</div>';
     b.innerHTML = h;
-    b.querySelectorAll(".chip").forEach(c => c.onclick = () => { panel.querySelector("textarea").value = c.textContent; panel.querySelector("textarea").focus(); });
+    b.querySelectorAll(".chip").forEach(c => c.onclick = () => panel._chip ? panel._chip(c.textContent) : null);
     b.scrollTop = b.scrollHeight;
   }
   function init() {
@@ -96,6 +123,17 @@
       if (LIVE && !poll) poll = setInterval(() => { if (panel.classList.contains("open")) refresh(); }, 30000);
     };
     panel.querySelector(".x").onclick = () => { panel.classList.remove("open"); btn.style.display = ""; };
+    panel._chip = (q) => {
+      const make = FAQ[q]; if (!make) { panel.querySelector("textarea").value = q; return; }
+      const nm = document.getElementById("nm"), em = document.getElementById("em");
+      const first = ((nm && nm.value) || "").trim().split(" ")[0] || "there";
+      const greeted = thread.some(m => m.from !== "me");
+      const ans = (greeted ? "" : "Hey " + first + ", thanks for viewing the quote. ") + make() + "\n\nCheers, Luke";
+      thread.push({ from: "me", text: q, when: "just now" }, { from: "luke", text: ans, when: "just now" });
+      render(panel, thread);
+      if (LIVE) fetch(URL_, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ type: "faq", page: PAGE, name: nm ? nm.value : "", email: em ? em.value : "", question: q, answer: ans }) }).catch(() => {});
+    };
     panel.querySelector(".send").onclick = () => {
       const ta = panel.querySelector("textarea"), q = ta.value.trim(); if (!q) return;
       thread.push({ from: "me", text: q, when: "just now" }); ta.value = ""; render(panel, thread);
