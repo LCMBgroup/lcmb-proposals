@@ -79,7 +79,8 @@ function lcmbAddExtraDays(slots) {
     const listed = slots.filter(s => lcmbSlotDate(s) === d.date);
     d.starts.forEach(st => {
       const t = Date.parse(d.date + "T" + st + ":00+10:00");
-      if (t > now + 12 * 3600 * 1000 && !have.has(t) && !listed.some(s => lcmbWin(st) === s.time))
+      // Only offer windows the booking system itself lists: it can't book a time it hasn't offered.
+      if (window.LCMB_ADD_UNLISTED && t > now + 12 * 3600 * 1000 && !have.has(t) && !listed.some(s => lcmbWin(st) === s.time))
         out.push({ t: t, day: d.label, time: lcmbWin(st) });
     });
     // On a day Luke set himself, only keep the windows he chose.
