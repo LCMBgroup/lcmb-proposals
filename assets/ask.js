@@ -89,8 +89,8 @@
   const BACKUP = {
     Sigenergy: "With Sigenergy, it switches over to the battery automatically in a blackout.",
     GoodWe: "With GoodWe, it switches over to the battery automatically, as long as your changeover switch is set to backup.",
-    FoxESS: "With FoxESS, the backup is a manual changeover, so in a blackout you flick the changeover switch across to run from the battery.",
-    Sungrow: "With Sungrow, I'll go through exactly how the backup switches over with you at the site inspection."
+    FoxESS: "With FoxESS, you need to hit the changeover manually to put it into backup mode.",
+    Sungrow: "With Sungrow, you need to hit the changeover manually to put it into backup mode."
   };
   const FAQ = {
     "Will the battery fit where I want it?": () => "Where the battery goes is always confirmed at the free site inspection. We usually install them inside the garage or outside. In a garage they need bollards and a smoke alarm. Outside they need an awning, have to be at least 600mm away from any window or doorway, and can't go in an entry.",
