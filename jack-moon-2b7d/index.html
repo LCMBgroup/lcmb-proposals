@@ -253,6 +253,7 @@
   @media(max-width:480px){.seg button{padding:10px 10px;font-size:13px;white-space:nowrap}}
 </style>
 <link rel="stylesheet" href="../assets/theme.css?v=8">
+<style>.seg{display:flex;flex-wrap:wrap;gap:4px;border-radius:18px;max-width:100%}.seg button{flex:1 1 auto}</style>
 </head>
 <body>
 
@@ -271,18 +272,21 @@
 <!-- options -->
 <section id="options" style="padding-top:20px"><div class="wrap">
   <div class="seg" role="tablist">
-    <button data-opt="1">GoodWe</button>
-    <button data-opt="2">Fox ESS</button>
+    <button data-opt="1">6.65kW GoodWe</button>
+    <button data-opt="2">6.65kW Fox</button>
+    <button data-opt="3">10kW GoodWe</button>
+    <button data-opt="4">10kW Fox</button>
+    <button data-opt="5">8kW GoodWe</button>
   </div>
   <div class="card opt">
     <div class="left">
-      <span class="tag" id="oTag">OPTION 1 · GOODWE</span>
+      <span class="tag" id="oTag">OPTION 1 · 6.65kW GOODWE</span>
       <h3 id="oName">6.65kW solar + 17.70kWh GoodWe battery</h3>
       <div class="cap" id="oCap">18kWh nominal · 17.70kWh usable</div>
       <div class="price" id="oPrice">$13,300<small>including GST, with applicable rebates already applied</small></div>
       <div class="battery" aria-hidden="true">
         <div class="inv" id="invTxt">GoodWe<br>hybrid<br>inverter</div>
-        <div class="cell" id="cell1"></div><div class="cell" id="cell2"></div><div class="cell" id="cell3"></div>
+        <div class="cell" id="cell1"></div><div class="cell" id="cell2"></div><div class="cell" id="cell3"></div><div class="cell" id="cell4"></div>
       </div>
     </div>
     <div class="right">
@@ -338,6 +342,9 @@
         <div class="seg" style="margin:0" id="seg2">
           <button data-opt="1">Option 1</button>
           <button data-opt="2">Option 2</button>
+          <button data-opt="3">Option 3</button>
+          <button data-opt="4">Option 4</button>
+          <button data-opt="5">Option 5</button>
         </div>
         <input type="hidden" id="nm" value="Jack Moon"><input type="hidden" id="em" value="jackmoon_15@outlook.com"><input type="hidden" id="ph" value=""><input type="checkbox" id="ag" checked hidden>
         <p class="oneTap">Tap below, then pick a time that suits you from our available times. It's free, takes about an hour, and there are no forms to fill in.</p>
@@ -378,7 +385,7 @@
   </div>
   <div class="card lukenote">
     <img src="../assets/luke.png" alt="Luke Muir">
-    <div><p>"Thanks for sending through your bill, Jack, and it's great that Tim recommended us. Your power spend is fairly modest, but with another air con on the way it makes sense to allow for a bit more usage. Here are two 6.65kW solar and battery options for your single-phase supply."</p><b>Luke Muir</b> <span>· Director, LCMB Group · <a href="tel:0483927024">0483 927 024</a></span></div>
+    <div><p>"Thanks Jack. I've added the extra options you asked for: 10kW GoodWe, 10kW Fox ESS and 8kW GoodWe (Options 3 to 5). Your original two 6.65kW options are still here at the same prices, so you can compare all five in one place."</p><b>Luke Muir</b> <span>· Director, LCMB Group · <a href="tel:0483927024">0483 927 024</a></span></div>
   </div>
   <div class="rv-mini">
     <div class="card review"><div class="stars">★★★★★</div><p>Luke, Harry and the team installed my roof top panels and a large battery on Monday morning. They arrived on time, didn't muck around and completed the job by 1pm. No mess and no hassles. Highly recommended.</p><div class="who"><i>A</i><div><b>Andrew C.</b><small>Solar + battery</small></div></div></div>
@@ -398,13 +405,13 @@
 
   <div class="tablewrap">
     <table class="cmp">
-      <tr><th></th><th class="c1">Option 1 · GoodWe</th><th class="c2">Option 2 · Fox ESS</th></tr>
-      <tr><td>New solar</td><td class="c1">6.65kW · 14 × JA Solar 475W</td><td class="c2">6.65kW · 14 × JA Solar 475W</td></tr>
-      <tr><td>Hybrid inverter</td><td class="c1">GoodWe GW9.9K-EHA-G20 9.9kW single-phase hybrid inverter</td><td class="c2">Fox ESS KH9.9 9.9kW single-phase hybrid inverter</td></tr>
-      <tr><td>Battery</td><td class="c1">2 × GoodWe GW9.0-BAT-D-G20 (17.70kWh usable)</td><td class="c2">Fox ESS CQ7, 1 × CQ7-M + 2 × CQ7-S (20.88kWh usable)</td></tr>
-      <tr><td>Backup</td><td class="c1">Full-home, subject to inspection and output limits</td><td class="c2">Selected essential circuits</td></tr>
-      <tr><td>Online monitoring</td><td class="c1">SEMS Portal</td><td class="c2">FoxCloud</td></tr>
-      <tr><td>Price (inc GST, after rebates)</td><td class="c1">$13,300</td><td class="c2">$13,100</td></tr>
+      <tr><th></th><th class="c1">Option 1 · 6.65kW GoodWe</th><th class="c2">Option 2 · 6.65kW Fox ESS</th><th class="c3">Option 3 · 10kW GoodWe</th><th class="c4">Option 4 · 10kW Fox ESS</th><th class="c5">Option 5 · 8kW GoodWe</th></tr>
+      <tr><td>New solar</td><td class="c1">6.65kW · 14 × JA Solar 475W</td><td class="c2">6.65kW · 14 × JA Solar 475W</td><td class="c3">9.975kW · 21 × JA Solar 475W</td><td class="c4">9.975kW · 21 × JA Solar 475W</td><td class="c5">8.075kW · 17 × JA Solar 475W</td></tr>
+      <tr><td>Hybrid inverter</td><td class="c1">GoodWe GW9.9K-EHA-G20 9.9kW single-phase hybrid inverter</td><td class="c2">Fox ESS KH9.9 9.9kW single-phase hybrid inverter</td><td class="c3">GoodWe GW9.9K-EHA-G20 9.9kW single-phase hybrid inverter</td><td class="c4">Fox ESS KH9.9 9.9kW single-phase hybrid inverter</td><td class="c5">GoodWe GW9.9K-EHA-G20 9.9kW single-phase hybrid inverter</td></tr>
+      <tr><td>Battery</td><td class="c1">2 × GoodWe GW9.0-BAT-D-G20 (17.70kWh usable)</td><td class="c2">Fox ESS CQ7, 1 × CQ7-M + 2 × CQ7-S (20.88kWh usable)</td><td class="c3">3 × GoodWe GW9.0-BAT-D-G20 (26.55kWh usable)</td><td class="c4">Fox ESS CQ7, 1 × CQ7-M + 3 × CQ7-S (27.84kWh usable)</td><td class="c5">2 × GoodWe GW9.0-BAT-D-G20 (17.70kWh usable)</td></tr>
+      <tr><td>Backup</td><td class="c1">Full-home, subject to inspection and output limits</td><td class="c2">Selected essential circuits</td><td class="c3">Full-home, subject to inspection and output limits</td><td class="c4">Selected essential circuits</td><td class="c5">Full-home, subject to inspection and output limits</td></tr>
+      <tr><td>Online monitoring</td><td class="c1">SEMS Portal</td><td class="c2">FoxCloud</td><td class="c3">GoodWe SEMS+</td><td class="c4">FoxCloud</td><td class="c5">GoodWe SEMS+</td></tr>
+      <tr><td>Price (inc GST, after rebates)</td><td class="c1">$13,300</td><td class="c2">$13,100</td><td class="c3">$15,100</td><td class="c4">$14,500</td><td class="c5">$13,600</td></tr>
     </table>
   </div></div></details>
   <details class="acc" id="blackout"><summary><span><b>Blackout calculator</b><small>How long would your home keep running?</small></span></summary><div class="accbody">
@@ -463,10 +470,11 @@
 </div></details>
   <details class="acc" id="faq"><summary><span><b>Common questions</b><small>Rebates, backup, battery location and more</small></span></summary><div class="accbody">
   <div class="card" style="margin-top:20px">
-    <details><summary>Which option should I choose?</summary><p>Based on your current spend, I'd start with the 6.65kW solar and battery rather than a bigger system. If full-home backup matters, Option 1 (GoodWe) is the better fit. If backup for selected essential circuits is enough, Option 2 (Fox ESS) is cheaper and has the larger battery.</p></details>
+    <details><summary>Which option should I choose?</summary><p>Based on your current spend, the 6.65kW options (1 and 2) are a sensible start. If you want more solar and storage, the 10kW Fox ESS (Option 4) gives the most storage for the price, and the 10kW GoodWe (Option 3) is the better fit if full-home backup matters most. The 8kW GoodWe (Option 5) is a smaller step up that still gives full-home backup.</p></details>
+    <details><summary>Are my original two options still available?</summary><p>Yes. Options 1 and 2 are your original 6.65kW options, still at the same prices.</p></details>
     <details><summary>What about my hot water?</summary><p>About 25% of your usage is electric hot water. Depending on your system, a timer can heat it during peak solar hours. It's listed under optional extras at $320 and isn't included in either package price.</p></details>
+    <details><summary>Are the rebates included?</summary><p>Yes. Each price includes GST with the applicable rebates, subject to site inspection. Options 3 to 5 are based on January 2027 rebates.</p></details>
     <details><summary>Will my power bill disappear?</summary><p>Your daily supply charge is about $1.58, or around $577 a year, and that generally stays even when you're making and storing most of your own power.</p></details>
-    <details><summary>Are the rebates included?</summary><p>Yes. Each price includes GST with the applicable rebates, subject to site inspection.</p></details>
     <details><summary>Do I need to pay a deposit now?</summary><p>No. No deposit is needed until the site inspection is done and the final proposal is accepted. After that it's 50% deposit and 50% on completion, with bank transfer preferred for payments over $1,000.</p></details>
     <details><summary>Is a meter box upgrade included?</summary><p>No. A meter box upgrade is excluded, subject to site inspection.</p></details>
     <details><summary>Who will actually install the system?</summary><p>Our own LCMB Group team. We don't use subcontractors. The install is led by Harry, our SAA-accredited lead installer (S2068869), with Mack and Will on the crew.</p></details>
@@ -482,8 +490,11 @@
 
 <script>
 const OPTS={
-  1:{"cells": 2, "inv": "GoodWe<br>hybrid<br>inverter", "tag": "OPTION 1 · GOODWE", "name": "6.65kW solar + 17.70kWh GoodWe battery", "cap": "18kWh nominal · 17.70kWh usable", "kwh": 17.7, "price": 13300, "sum": "6.65kW solar · 17.70kWh usable GoodWe battery", "clbl": "OPTION 1 · 17.70kWh USABLE", "list": ["14 × JA Solar JAM54D40-475/LR 475W panels (6.65kW solar)", "GoodWe GW9.9K-EHA-G20 9.9kW single-phase hybrid inverter", "2 × GoodWe GW9.0-BAT-D-G20 battery modules (17.70kWh usable)", "Full-home backup, subject to site inspection, switchboard suitability and inverter output limits", "SEMS Portal monitoring", "Switchboard safety-switch upgrades for up to 10 circuits where applicable", "Installation, testing and commissioning by our in-house team", "Network connection application where required", "Manufacturer warranties", "10-year LCMB Group workmanship warranty"], "fit": "<b>Best if full-home backup matters.</b> Your whole home stays on in a blackout, subject to the limits above."},
-  2:{"cells": 3, "inv": "FoxESS<br>hybrid<br>inverter", "tag": "OPTION 2 · FOX ESS", "name": "6.65kW solar + 20.88kWh Fox ESS battery", "cap": "3 × Fox ESS CQ7 · 20.88kWh usable", "kwh": 20.88, "price": 13100, "sum": "6.65kW solar · 20.88kWh Fox ESS battery", "clbl": "OPTION 2 · 20.88kWh", "list": ["14 × JA Solar JAM54D40-475/LR 475W panels (6.65kW solar)", "Fox ESS KH9.9 9.9kW single-phase hybrid inverter", "Fox ESS CQ7 battery, 20.88kWh usable (1 × CQ7-M + 2 × CQ7-S)", "Partial backup for selected essential circuits only (e.g. lights and kitchen power)", "FoxCloud monitoring", "Switchboard safety-switch upgrades for up to 10 circuits where applicable", "Installation, testing and commissioning by our in-house team", "Network connection application where required", "Manufacturer warranties", "10-year LCMB Group workmanship warranty"], "fit": "<b>Lower price, bigger battery.</b> Backup covers selected essential circuits only."}
+  1:{"cells": 2, "inv": "GoodWe<br>hybrid<br>inverter", "tag": "OPTION 1 · 6.65kW GOODWE", "name": "6.65kW solar + 17.70kWh GoodWe battery", "cap": "18kWh nominal · 17.70kWh usable", "kwh": 17.7, "price": 13300, "sum": "6.65kW solar · 17.70kWh usable GoodWe battery", "clbl": "OPTION 1 · 17.70kWh USABLE", "list": ["14 × JA Solar JAM54D40-475/LR 475W panels (6.65kW solar)", "GoodWe GW9.9K-EHA-G20 9.9kW single-phase hybrid inverter", "2 × GoodWe GW9.0-BAT-D-G20 battery modules (17.70kWh usable)", "Full-home backup, subject to site inspection, switchboard suitability and inverter output limits", "SEMS Portal monitoring", "Switchboard safety-switch upgrades for up to 10 circuits where applicable", "Installation, testing and commissioning by our in-house team", "Network connection application where required", "Manufacturer warranties", "10-year LCMB Group workmanship warranty"], "fit": "<b>Best if full-home backup matters.</b> Your whole home stays on in a blackout, subject to the limits above."},
+  2:{"cells": 3, "inv": "FoxESS<br>hybrid<br>inverter", "tag": "OPTION 2 · 6.65kW FOX ESS", "name": "6.65kW solar + 20.88kWh Fox ESS battery", "cap": "3 × Fox ESS CQ7 · 20.88kWh usable", "kwh": 20.88, "price": 13100, "sum": "6.65kW solar · 20.88kWh Fox ESS battery", "clbl": "OPTION 2 · 20.88kWh", "list": ["14 × JA Solar JAM54D40-475/LR 475W panels (6.65kW solar)", "Fox ESS KH9.9 9.9kW single-phase hybrid inverter", "Fox ESS CQ7 battery, 20.88kWh usable (1 × CQ7-M + 2 × CQ7-S)", "Partial backup for selected essential circuits only (e.g. lights and kitchen power)", "FoxCloud monitoring", "Switchboard safety-switch upgrades for up to 10 circuits where applicable", "Installation, testing and commissioning by our in-house team", "Network connection application where required", "Manufacturer warranties", "10-year LCMB Group workmanship warranty"], "fit": "<b>Lower price, bigger battery.</b> Backup covers selected essential circuits only."},
+  3:{"cells": 3, "inv": "GoodWe<br>hybrid<br>inverter", "tag": "OPTION 3 · 10kW GOODWE", "name": "10kW solar + 26.55kWh GoodWe battery", "cap": "3 × GoodWe GW9.0-BAT-D-G20 · 26.55kWh usable", "kwh": 26.55, "price": 15100, "sum": "10kW solar · 26.55kWh usable GoodWe battery", "clbl": "OPTION 3 · 26.55kWh USABLE", "list": ["21 × JA Solar JAM54D40-475/LR 475W panels (9.975kW solar)", "GoodWe GW9.9K-EHA-G20 9.9kW single-phase hybrid inverter", "3 × GoodWe GW9.0-BAT-D-G20 battery modules (26.55kWh usable)", "Full-home backup, subject to site inspection, switchboard suitability and inverter output limits", "GoodWe SEMS+ monitoring", "Standard mounting, cabling, isolators and protection equipment", "Battery awning and concrete slab", "Installation, testing and commissioning by our in-house team", "Network connection application where required", "Manufacturer warranties", "10-year LCMB Group workmanship warranty"], "fit": "<b>Best if full-home backup matters most.</b> Your whole home stays on in a blackout, subject to the limits above."},
+  4:{"cells": 4, "inv": "FoxESS<br>hybrid<br>inverter", "tag": "OPTION 4 · 10kW FOX ESS", "name": "10kW solar + 27.84kWh Fox ESS battery", "cap": "Fox ESS CQ7 · 1 × CQ7-M + 3 × CQ7-S · 27.84kWh usable", "kwh": 27.84, "price": 14500, "sum": "10kW solar · 27.84kWh Fox ESS battery", "clbl": "OPTION 4 · 27.84kWh USABLE", "list": ["21 × JA Solar JAM54D40-475/LR 475W panels (9.975kW solar)", "Fox ESS KH9.9 9.9kW single-phase hybrid inverter", "Fox ESS CQ7 battery, 27.84kWh usable (1 × CQ7-M + 3 × CQ7-S)", "Partial backup for selected essential circuits only", "FoxCloud monitoring", "Standard mounting, cabling, isolators and protection equipment", "Battery awning and concrete slab", "Installation, testing and commissioning by our in-house team", "Network connection application where required", "Manufacturer warranties", "10-year LCMB Group workmanship warranty"], "fit": "<b>Most storage for the price.</b> Backup covers selected essential circuits only."},
+  5:{"cells": 2, "inv": "GoodWe<br>hybrid<br>inverter", "tag": "OPTION 5 · 8kW GOODWE", "name": "8kW solar + 17.70kWh GoodWe battery", "cap": "2 × GoodWe GW9.0-BAT-D-G20 · 17.70kWh usable", "kwh": 17.7, "price": 13600, "sum": "8kW solar · 17.70kWh usable GoodWe battery", "clbl": "OPTION 5 · 17.70kWh USABLE", "list": ["17 × JA Solar JAM54D40-475/LR 475W panels (8.075kW solar)", "GoodWe GW9.9K-EHA-G20 9.9kW single-phase hybrid inverter", "2 × GoodWe GW9.0-BAT-D-G20 battery modules (17.70kWh usable)", "Full-home backup, subject to site inspection, switchboard suitability and inverter output limits", "GoodWe SEMS+ monitoring", "Standard mounting, cabling, isolators and protection equipment", "Battery awning and concrete slab", "Installation, testing and commissioning by our in-house team", "Network connection application where required", "Manufacturer warranties", "10-year LCMB Group workmanship warranty"], "fit": "<b>A smaller step up.</b> Still gives you full-home backup, subject to the limits above."}
 };
 // typical average running loads (watts) — estimates
 const APPS=[
