@@ -75,7 +75,19 @@
       var p = { type: 'finance', page: location.origin + location.pathname,
         name: (document.getElementById('nm') || {}).value || '', email: (document.getElementById('em') || {}).value || '',
         address: meta[1] || '', option: on ? on.textContent.trim() : '', price: money(amount()),
-        term: state.t + ' years', weekly: ($('#fWeek') || {}).textContent || '' };
+        term: state.t + ' years', weekly: ($('#fWeek') || {}).textContent || '',
+        phone: (document.getElementById('ph') || {}).value || '' };
+      // Full details for the office to do the Brighte application: the whole option, not just its button label.
+      try {
+        var o = (typeof OPTS !== 'undefined' && typeof cur !== 'undefined') ? OPTS[cur] : null;
+        if (o) {
+          var what = o.sum || o.name || '';
+          if (what) p.option = 'Option ' + cur + ' – ' + what + (o.cap && what.indexOf(o.cap) < 0 ? ' (' + o.cap + ')' : '');
+          if (o.list && o.list.length) p.details = o.list.map(function (x) { return String(x).replace(/<[^>]*>/g, ''); }).join('; ');
+        }
+        var ex = [].slice.call(document.querySelectorAll('#addons input:checked')).map(function (i) { var r = i.closest('label,.addon,div'); return r ? r.textContent.replace(/\s+/g, ' ').trim() : ''; }).filter(Boolean);
+        if (ex.length) p.extras = ex.join('; ');
+      } catch (e) {}
       var ok = false;
       try {
         var r = await fetch(window.LCMB_ACCEPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) });
