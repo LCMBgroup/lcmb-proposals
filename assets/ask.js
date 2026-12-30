@@ -26,7 +26,7 @@
     try {
       const j = await fetch(URL_ + "?type=thread&page=" + encodeURIComponent(PAGE)).then(r => r.json());
       const out = [];
-      const hide = [].concat(...Object.keys(HIDE).filter(k => location.pathname.endsWith(k)).map(k => HIDE[k]));
+      const hide = [].concat(...Object.keys(HIDE).filter(k => location.pathname.indexOf(k) >= 0).map(k => HIDE[k]));
       (j.items || []).forEach(it => {
         if (!it.answer && hide.some(r => r.test(String(it.question || "").trim()))) return;
         if (it.from === "luke") { out.push({ from: "luke", text: it.question, when: when(it.asked) }); return; }
