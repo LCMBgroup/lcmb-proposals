@@ -1,18 +1,21 @@
 // Brighte finance estimator for LCMB Group quotes.
-// Rates/fees from Brighte's published pages, current as at 1 Oct 2026. Update here if Brighte changes them.
+// Rates/fees from Brighte's published pages, current as at 1 Oct 2026 (checked 30 Dec 2026). Update here if Brighte changes them.
+// The 8.49% HEUF discounted loan only applies to selected upgrades, and customers were being approved at the standard
+// 9.99% with a $599 establishment fee, so every quote now estimates on the standard Green Loan.
 (function(){
   var PRODUCTS = {
-    green: { name: "Brighte Green Loan (discounted battery rate)", rate: 0.0849, estFee: 199, estAdded: true, weeklyFee: 2.99,
+    green: { name: "Brighte Green Loan", rate: 0.0999, estFee: 599, estAdded: true, weeklyFee: 2.99,
              terms: [2,3,5,7,10],
-             note: "8.49% p.a. fixed (comparison rate 10.21% p.a.^). Establishment fee from $199 added to the loan. $2.99/week account fee included." },
-    solar: { name: "Brighte Green Loan", rate: 0.0999, estFee: 199, estAdded: true, weeklyFee: 2.99,
+             note: "From 9.99% p.a. fixed (comparison rate 11.70% p.a.^). Brighte's establishment fee is tiered and rises with the loan amount (from $199). This estimate uses $599, added to the loan. $2.99/week account fee included. Brighte sets your final rate and fee when they approve your application." },
+    solar: { name: "Brighte Green Loan", rate: 0.0999, estFee: 599, estAdded: true, weeklyFee: 2.99,
              terms: [2,3,5,7,10],
-             note: "From 9.99% p.a. fixed (comparison rate 11.70% p.a.^). Establishment fee from $199 added to the loan. $2.99/week account fee included. Your rate depends on Brighte's credit assessment." },
+             note: "From 9.99% p.a. fixed (comparison rate 11.70% p.a.^). Brighte's establishment fee is tiered and rises with the loan amount (from $199). This estimate uses $599, added to the loan. $2.99/week account fee included. Brighte sets your final rate and fee when they approve your application." },
     zero:  { name: "Brighte 0% Interest Payment Plan", rate: 0, estFee: 75, estAdded: false, weeklyFee: 2.30,
              terms: [1,2,3,5,7,10],
              note: "0% interest. $75 establishment fee payable on your first repayment. $2.30/week account fee included." }
   };
   var root = document.getElementById('finance'); if (!root) return;
+  try { root.querySelectorAll('.flabel, .fprod button').forEach(function (el) { el.innerHTML = el.innerHTML.replace(/Green Loan( · | )8\.49% p\.a\.( fixed)?/, 'Green Loan$1from 9.99% p.a.$2'); }); } catch (e) {}
   var state = { p: (root.dataset.product && PRODUCTS[root.dataset.product]) ? root.dataset.product : 'green', t: 5 };
   var $ = function(s){ return root.querySelector(s); };
   var money = function(n, dp){ return '$' + n.toLocaleString('en-AU', {minimumFractionDigits: dp||0, maximumFractionDigits: dp||0}); };
@@ -42,7 +45,7 @@
     renderTerms();
     var f = fortnightly(prod, amt, state.t);
     $('#fWeek').innerHTML = money(f/2) + '<small> /week</small>';
-    $('#fFort').textContent = 'About ' + money(f, 2) + ' per fortnight over ' + state.t + ' year' + (state.t>1?'s':'') + ', on ' + money(amt) + (prod.estAdded ? ' plus the $199 establishment fee' : '') + '.';
+    $('#fFort').textContent = 'About ' + money(f, 2) + ' per fortnight over ' + state.t + ' year' + (state.t>1?'s':'') + ', on ' + money(amt) + (prod.estAdded ? ' plus an estimated $' + prod.estFee + ' establishment fee' : '') + '.';
     $('#fNote').textContent = prod.note;
     // headline: lowest weekly across both products at 10 years
     var low = fortnightly(PRODUCTS[state.p], amt, 10) / 2;
