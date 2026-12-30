@@ -8,6 +8,14 @@
   const URL_ = window.LCMB_ASK_URL || "https://script.google.com/macros/s/AKfycby-7vkvcqHavz517qd8Jxo0TUrvDT0i_8TLykYyiyQuEjh1h6M8Q6eTDB0blO1o6gua_g/exec";
   const LIVE = !window.LCMB_ASK_DEMO_REPLY || /[?&]live=1/.test(location.search);
   const PAGE = location.origin + location.pathname;
+  // Luke's own phone/computer (any quote opened once with ?me=1) sees the chat from his side:
+  // the customer's messages are labelled with their name, and his replies show as his, not as the customer's.
+  let OWNER = false;
+  try { if (/[?&]me=1/.test(location.search)) localStorage.setItem("lcmb_owner", "1"); OWNER = localStorage.getItem("lcmb_owner") === "1"; } catch (e) {}
+  const OWNER_KEY = (() => { try { const k = new URLSearchParams(location.search).get("ok"); if (k) localStorage.setItem("lcmb_owner_key", k); return localStorage.getItem("lcmb_owner_key") || ""; } catch (e) { return ""; } })();
+  // Messages Luke typed on a quote page before owner mode existed, which were saved as the customer's.
+  const HIDE = { "/alice-quek-2e55/": [/^Hey Alice, yes I.ll make it work/i, /^On the 5th and 6th$/i] };
+  const custFirst = () => { const nm = document.getElementById("nm"); return (((nm && nm.value) || "").trim().split(" ")[0]) || "Customer"; };
   function when(v) {
     const d = new Date(v); if (isNaN(d)) return "";
     const b = new Date(d.getTime() + 10 * 3600 * 1000), days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -18,7 +26,10 @@
     try {
       const j = await fetch(URL_ + "?type=thread&page=" + encodeURIComponent(PAGE)).then(r => r.json());
       const out = [];
+      const hide = [].concat(...Object.keys(HIDE).filter(k => location.pathname.endsWith(k)).map(k => HIDE[k]));
       (j.items || []).forEach(it => {
+        if (!it.answer && hide.some(r => r.test(String(it.question || "").trim()))) return;
+        if (it.from === "luke") { out.push({ from: "luke", text: it.question, when: when(it.asked) }); return; }
         out.push({ from: "me", text: it.question, when: when(it.asked) });
         if (it.answer) out.push({ from: "luke", text: it.answer, when: when(it.answered) });
       });
@@ -73,6 +84,8 @@
   #askTease b{color:${NAVY}}
   #askTease .tx2{position:absolute;top:6px;right:8px;border:0;background:none;color:#8a94a6;font-size:18px;cursor:pointer}
   @keyframes lcmbPop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+  #askPanel .msg.cust{background:#EEF1F5;color:#1f2937;border:1px solid #E1E6ED;margin-right:auto}
+  #askPanel .ownbar{background:#FFF7D6;color:#5b4a00;border:1px solid #F0DC8A;border-radius:10px;padding:8px 10px;font-size:12.5px;margin:0 0 10px}
   #askPanel .note{font-size:11.5px;color:#8a94a6;text-align:center;padding:0 10px 10px;background:#fff}
   `;
   // Luke's own answers to the starter questions (22 Dec 2026). Shown instantly when a customer taps one.
@@ -105,6 +118,7 @@
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
   function render(panel, thread) {
     const b = panel.querySelector(".body");
+    if (OWNER) return renderOwner(panel, thread);
     let h = '<div class="who">Luke Muir · Owner</div><div class="msg luke">I\'m Luke, the owner of LCMB Group 👋 Got a question about the system, the install or the price? Tap one below for a quick answer, or type your own and it comes straight to me.</div>';
     const asked = thread.filter(m => m.from === "me").map(m => m.text);
     const left = ["Will the battery fit where I want it?", "How long does the install take?", "Can I add more panels later?", "What happens in a blackout?"].filter(q => asked.indexOf(q) < 0);
@@ -120,6 +134,16 @@
     b.querySelectorAll(".chip").forEach(c => c.onclick = () => panel._chip ? panel._chip(c.textContent) : null);
     const last = b.querySelectorAll(".msg"); const lm = last[last.length - 1];
     b.scrollTop = (thread.length && lm && !panel._typing && thread[thread.length - 1].from !== "me") ? Math.max(0, lm.offsetTop - b.offsetTop - 70) : b.scrollHeight;
+  }
+  function renderOwner(panel, thread) {
+    const b = panel.querySelector(".body"), who = custFirst();
+    let h = '<div class="ownbar"><b>You\'re viewing as Luke.</b> ' + esc(who) + '\'s messages are on the left. What you type here goes to ' + esc(who) + ' as your answer.</div>';
+    if (!thread.length) h += '<div class="wait">No questions from ' + esc(who) + ' yet.</div>';
+    thread.forEach(m => {
+      if (m.from === "me") h += '<div class="who">' + esc(who) + ' · ' + esc(m.when) + '</div><div class="msg cust">' + esc(m.text) + "</div>";
+      else h += '<div class="who r">You (Luke) · ' + esc(m.when) + '</div><div class="msg me">' + esc(m.text) + "</div>";
+    });
+    b.innerHTML = h; b.scrollTop = b.scrollHeight;
   }
   function init() {
     document.head.appendChild(Object.assign(document.createElement("style"), { textContent: css }));
@@ -162,6 +186,15 @@
     };
     panel.querySelector(".send").onclick = () => {
       const ta = panel.querySelector("textarea"), q = ta.value.trim(); if (!q) return;
+      if (OWNER) {
+        thread.push({ from: "luke", text: q, when: "just now" }); ta.value = ""; render(panel, thread);
+        fetch(URL_, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ type: "owner", key: OWNER_KEY, page: PAGE, answer: q }) })
+          .then(r => r.json()).then(r => { if (!r || !r.ok) throw 0; })
+          .catch(() => { thread.pop(); ta.value = q; render(panel, thread);
+            panel.querySelector(".body").insertAdjacentHTML("beforeend", '<div class="ownbar">That didn\'t go through, so nothing was sent to ' + esc(custFirst()) + '. For now, answer by replying to their QUESTION email.</div>'); });
+        return;
+      }
       thread.push({ from: "me", text: q, when: "just now" }); ta.value = ""; render(panel, thread);
       if (LIVE) {
         const nm = document.getElementById("nm"), em = document.getElementById("em");
@@ -175,11 +208,12 @@
       // LIVE VERSION: POST {page, name, email, question} to the Q&A service, which saves it and alerts Luke.
       if (window.LCMB_ASK_DEMO_REPLY) setTimeout(() => { thread.push({ from: "luke", text: "Thanks for the question. (Demo: this is where Luke's reply appears, and it stays saved on this page.)", when: "just now" }); render(panel, thread); }, 4000);
     };
+    if (OWNER) { const ta = panel.querySelector("textarea"); ta.placeholder = "Reply to " + custFirst() + " as Luke…"; }
     panel.querySelector("textarea").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); panel.querySelector(".send").click(); } });
     // friendly nudge after a little while on the quote, once per visit, only if they haven't opened the chat
     let opened = false; const oc = btn.onclick; btn.onclick = () => { opened = true; const t = document.getElementById("askTease"); if (t) t.remove(); oc(); };
     let teased = false; try { teased = sessionStorage.getItem("lcmbTease:" + PAGE) === "1"; } catch (e) {}
-    if (!teased && !window.LCMB_ASK_OPEN) setTimeout(() => {
+    if (!teased && !OWNER && !window.LCMB_ASK_OPEN) setTimeout(() => {
       if (opened || panel.classList.contains("open") || thread.length) return;
       const nm = document.getElementById("nm"); const first = ((nm && nm.value) || "").trim().split(" ")[0];
       const t = Object.assign(document.createElement("div"), { id: "askTease" });
