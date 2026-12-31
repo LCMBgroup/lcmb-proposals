@@ -28,7 +28,7 @@
       const out = [];
       const hide = [].concat(...Object.keys(HIDE).filter(k => location.pathname.indexOf(k) >= 0).map(k => HIDE[k]));
       (j.items || []).forEach(it => {
-        if (!it.answer && hide.some(r => r.test(String(it.question || "").trim()))) return;
+        if (hide.some(r => r.test(String(it.question || "").trim()))) { if (it.answer) out.push({ from: "luke", text: it.answer, when: when(it.answered) }); return; }
         if (it.from === "luke") { out.push({ from: "luke", text: it.question, when: when(it.asked) }); return; }
         out.push({ from: "me", text: it.question, when: when(it.asked) });
         if (it.answer) out.push({ from: "luke", text: it.answer, when: when(it.answered) });
