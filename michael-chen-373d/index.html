@@ -321,7 +321,7 @@
 <section id="accept" style="padding-top:10px"><div class="wrap">
   <p class="kicker">Book your site inspection</p>
   <h2>Book your free site inspection</h2>
-  <p class="lead">Tap the button below to accept your quote and pick a time for your free site inspection. Your final price is confirmed on site, before any work starts.</p>
+  <p class="lead">Happy with your quote and ready to go ahead? Book your free site inspection and Luke will come out to check everything and confirm your final price before any work starts.</p>
   <div class="card">
     <div class="accept" id="acceptForm">
       <div class="l">
@@ -332,7 +332,7 @@
         <input type="hidden" id="nm" value="Michael Chen"><input type="hidden" id="em" value="michael@cw.com.au"><input type="hidden" id="ph" value=""><input type="checkbox" id="ag" checked hidden>
         <p class="oneTap">Tap below, then pick a time that suits you from our available times. It's free, takes about an hour, and there are no forms to fill in.</p>
         <div class="err" id="err">Something went wrong. Please call Luke on 0483 927 024.</div>
-        <button class="btn" style="margin-top:20px;width:100%;justify-content:center;padding:15px" id="go">Book my free site inspection</button>
+        <button class="btn" style="margin-top:20px;width:100%;justify-content:center;padding:15px" id="go">Ready to go ahead? Book my site inspection</button>
       </div>
       <div class="r">
         <div style="font-weight:700;margin-bottom:8px">Your selection</div>
@@ -346,7 +346,7 @@
     <div class="done" id="done">
       <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
       <h2 style="font-size:26px">Thanks, <span id="dName"></span>!</h2>
-      <p class="lead" style="margin:0 auto 18px" id="doneLead">Luke has your acceptance and will be in touch shortly to book your site inspection.</p>
+      <p class="lead" style="margin:0 auto 18px" id="doneLead">Luke has your request and will be in touch shortly to lock in your site inspection.</p>
       <div class="card" style="max-width:520px;margin:0 auto;text-align:left;padding:18px 20px;font-size:14.5px;white-space:pre-line" id="conf"></div>
       <div style="display:none;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap" id="doneBtns">
         <button class="btn" id="copy">Copy confirmation</button>
@@ -547,17 +547,17 @@ $("#go").onclick=e=>{
   $("#err").style.display="none";
   const o=OPTS[cur]; const ex=ADDONS.filter(a=>picked.has(a.id));
   const d=new Date().toLocaleDateString("en-AU",{day:"numeric",month:"long",year:"numeric"});
-  const txt=`Proposal accepted – 34 Everett Street, Upper Mount Gravatt\nName: ${nm}${ph?"\nPhone: "+ph:""}\nDate: ${d}\nSystem: ${o.lbl} – ${o.cap} – ${fmt(o.price)}\nExtras: ${ex.length?ex.map(a=>a.t).join(", "):"None"}\nEstimated total: ${$("#sTot").textContent} (inc GST, after rebates)\nPlease book my site inspection.`;
+  const txt=`Site inspection request – 34 Everett Street, Upper Mount Gravatt\nName: ${nm}${ph?"\nPhone: "+ph:""}\nDate: ${d}\nSystem: ${o.lbl} – ${o.cap} – ${fmt(o.price)}\nExtras: ${ex.length?ex.map(a=>a.t).join(", "):"None"}\nEstimated total: ${$("#sTot").textContent} (inc GST, after rebates)\nPlease book my site inspection.`;
   $("#conf").textContent=txt; $("#dName").textContent=nm.split(" ")[0];
-  $("#mail").href="mailto:admin@lcmbgroup.com.au?subject="+encodeURIComponent("Proposal accepted – 34 Everett Street, Upper Mount Gravatt")+"&body="+encodeURIComponent(txt);
+  $("#mail").href="mailto:admin@lcmbgroup.com.au?subject="+encodeURIComponent("Site inspection request – 34 Everett Street, Upper Mount Gravatt")+"&body="+encodeURIComponent(txt);
   const btn=$("#go"); if(btn.disabled) return; btn.disabled=true; btn.textContent="Sending…";
   const payload={customer:document.title.replace(/^.*proposal for /i,""),name:nm,phone:ph,
-    address:txt.split("\n")[0].replace(/^Proposal accepted – /,""),option:`${o.lbl} – ${o.cap}`,price:fmt(o.price),
+    address:txt.split("\n")[0].replace(/^Site inspection request – /,""),option:`${o.lbl} – ${o.cap}`,price:fmt(o.price),
     extras:ex.length?ex.map(a=>a.t+(a.p?` (${fmt(a.p)})`:" (TBC)")).join(", "):"None",
     total:$("#sTot").textContent+" inc GST, after rebates",page:location.href.split("#")[0].split("?")[0]};
   (window.lcmbSendAccept?window.lcmbSendAccept(payload):Promise.resolve(false)).then(ok=>{
-    $("#doneLead").textContent=ok?"Luke has your acceptance and will be in touch shortly to book your site inspection."
-      :"Nearly done. Please tap “Email it to Luke” below so he gets your acceptance, or call him on 0483 927 024.";
+    $("#doneLead").textContent=ok?"Luke has your request and will be in touch shortly to lock in your site inspection."
+      :"Nearly done. Please tap “Email it to Luke” below so he gets your request, or call him on 0483 927 024.";
     $("#doneBtns").style.display=ok?"none":"flex";
     $("#acceptForm").style.display="none"; $("#done").style.display="block";
     $("#done").scrollIntoView({behavior:"smooth",block:"center"});
@@ -566,9 +566,9 @@ $("#go").onclick=e=>{
 $("#copy").onclick=async()=>{ try{ await navigator.clipboard.writeText($("#conf").textContent); $("#copy").textContent="Copied ✓"; }catch(e){ $("#copy").textContent="Select the text above to copy"; } };
 renderApps(); renderAddons(); setOpt(2);
 </script>
-<script src="../assets/accept.js?v=12"></script>
+<script src="../assets/accept.js?v=13"></script>
 <script src="../assets/brand.js?v=3"></script>
-<script src="../assets/book-cta.js?v=1"></script>
+<script src="../assets/book-cta.js?v=2"></script>
 <script src="../assets/rebate-notice.js?v=3"></script>
 <script src="../assets/track.js"></script>
 <script src="../assets/fx.js"></script>

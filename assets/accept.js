@@ -131,7 +131,7 @@ function lcmbIsQldHoliday(sl) { const k = lcmbSlotDate(sl); return !!k && window
     if (j && j.ok && !j.booked) j.slots = lcmbAddExtraDays(j.slots || []).filter(sl => !lcmbIsQldHoliday(sl) && !lcmbIsBlocked(sl));
     if (j && j.booked) { if (lead) lead.textContent = "You're all set."; return fail("Your site inspection is booked for <b>" + j.booked + "</b>.<br>" + phoneLine()); }
     if (!j || !j.ok || !j.slots || !j.slots.length) {
-      if (lead) lead.textContent = "Luke has your acceptance.";
+      if (lead) lead.textContent = "Luke has your request.";
       return fail(lcmbBookingNote() + "He'll be in touch shortly to book your site inspection.<br>" + phoneLine());
     }
     box.innerHTML = lcmbBookingNote();
@@ -220,7 +220,7 @@ function lcmbIsQldHoliday(sl) { const k = lcmbSlotDate(sl); return !!k && window
     const scr = el("div", { id: "bookScreen" },
       '<div class="bs-top"><img src="../assets/brand/logo-navy.png" alt="LCMB Group"><span class="bs-stripes"></span></div>' +
       '<div class="bs-card"><div class="bs-tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
-      '<h1>Thanks' + (first ? ", " + first.replace(/</g, "") : "") + '! Your quote is accepted.</h1>' +
+      '<h1>Thanks' + (first ? ", " + first.replace(/</g, "") : "") + '! Let\'s lock in your site inspection.</h1>' +
       '<div class="bs-photos"><figure><img src="../assets/photos/battery-garage.jpg" alt="LCMB battery install"><img class="bs-wm" src="../assets/brand/logo-white.png" alt=""><figcaption>Battery install</figcaption></figure><figure><img src="../assets/photos/install-2.jpg" alt="LCMB solar install"><img class="bs-wm" src="../assets/brand/logo-white.png" alt=""><figcaption>Solar install</figcaption></figure></div>' +
       '<h2>Pick a time for your site inspection</h2>' +
       '<p class="bs-lead" id="bsLead">Pick a 2-hour window. Luke will arrive within it, and the inspection takes about an hour.</p>' +
