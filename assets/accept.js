@@ -60,7 +60,8 @@ function lcmbSlotDate(sl) {
 }
 // Luke's own days off: no inspections before Mon 4 Jan 2027 (Christmas break), and none while he's away Thu 7 – Sun 17 Jan 2027.
 window.LCMB_BLOCKED = [["0000-01-01", "2027-01-03"], ["2027-01-07", "2027-01-17"]];
-window.LCMB_BOOKING_NOTE = { until: "2027-01-17", text: "Heads up: site inspections restart on Monday 4 January after the Christmas break, and Luke is away from Thursday 7 to Sunday 17 January. The times below already allow for this." };
+window.LCMB_BOOKING_NOTE = { until: "2027-01-17", short: "Heads up: Luke is away from Thursday 7 to Sunday 17 January. Site inspections are available Monday 4 to Wednesday 6 January, then again from Monday 18 January.", text: "Heads up: Luke is away from Thursday 7 to Sunday 17 January. Site inspections are available Monday 4 to Wednesday 6 January, then again from Monday 18 January. The times below already allow for this." };
+function lcmbAwayNote() { const n = window.LCMB_BOOKING_NOTE, today = new Date(Date.now() + 10 * 3600 * 1000).toISOString().slice(0, 10); return n && today <= n.until ? n.short : ""; }
 // Luke's own inspection windows, added even when the booking system doesn't list those days yet:
 // Mon 4 Jan and Tue 5 Jan 2027 any time (2-hour windows), Wed 6 Jan 2027 6:30–8:30 am only.
 window.LCMB_EXTRA_DAYS = [
@@ -91,6 +92,7 @@ function lcmbAddExtraDays(slots) {
 function lcmbIsBlocked(sl) { const k = lcmbSlotDate(sl); return !!k && window.LCMB_BLOCKED.some(r => k >= r[0] && k <= r[1]); }
 function lcmbBookingNote() {
   const n = window.LCMB_BOOKING_NOTE, today = new Date(Date.now() + 10 * 3600 * 1000).toISOString().slice(0, 10);
+  if (document.getElementById("bookScreen")) return ""; // already shown at the top of the booking screen
   return n && today <= n.until ? '<div class="bnote">' + n.text + '</div>' : "";
 }
 function lcmbIsQldHoliday(sl) { const k = lcmbSlotDate(sl); return !!k && window.LCMB_QLD_HOLIDAYS.indexOf(k) >= 0; }
@@ -222,6 +224,7 @@ function lcmbIsQldHoliday(sl) { const k = lcmbSlotDate(sl); return !!k && window
       '<div class="bs-card"><div class="bs-tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
       '<h1>Thanks' + (first ? ", " + first.replace(/</g, "") : "") + '! Let\'s lock in your site inspection.</h1>' +
       '<div class="bs-photos"><figure><img src="../assets/photos/battery-garage.jpg" alt="LCMB battery install"><img class="bs-wm" src="../assets/brand/logo-white.png" alt=""><figcaption>Battery install</figcaption></figure><figure><img src="../assets/photos/install-2.jpg" alt="LCMB solar install"><img class="bs-wm" src="../assets/brand/logo-white.png" alt=""><figcaption>Solar install</figcaption></figure></div>' +
+      (lcmbAwayNote() ? '<div style="background:#FFF7E0;border:1px solid #F2D27A;color:#5A4500;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.45;margin:18px 0 0;text-align:left">' + lcmbAwayNote() + '</div>' : '') +
       '<h2>Pick a time for your site inspection</h2>' +
       '<p class="bs-lead" id="bsLead">Pick a 2-hour window. Luke will arrive within it, and the inspection takes about an hour.</p>' +
       '<div id="bsHost"></div></div>' +
