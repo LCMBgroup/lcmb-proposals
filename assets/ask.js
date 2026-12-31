@@ -14,7 +14,7 @@
   try { if (/[?&]me=1/.test(location.search)) localStorage.setItem("lcmb_owner", "1"); OWNER = localStorage.getItem("lcmb_owner") === "1"; } catch (e) {}
   const OWNER_KEY = (() => { try { const k = new URLSearchParams(location.search).get("ok"); if (k) localStorage.setItem("lcmb_owner_key", k); return localStorage.getItem("lcmb_owner_key") || ""; } catch (e) { return ""; } })();
   // Messages Luke typed on a quote page before owner mode existed, which were saved as the customer's.
-  const HIDE = { "/alice-quek-2e55/": [/^Hey Alice, yes I.ll make it work/i, /^On the 5th and 6th$/i] };
+  const HIDE = { "/alice-quek-2e55/": [/^Hey Alice, yes I.ll make it work/i, /^On the 5th and 6th$/i], "/alan-bulmer-6c1a/": [/^Hey mate I.ll call you in 45 minutes/i] };
   const custFirst = () => { const nm = document.getElementById("nm"); return (((nm && nm.value) || "").trim().split(" ")[0]) || "Customer"; };
   function when(v) {
     const d = new Date(v); if (isNaN(d)) return "";
