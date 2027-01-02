@@ -288,7 +288,7 @@
 
 <header class="hero compact"><img src="../assets/grp_sq_white.png" alt="" class="watermark"><div class="wrap">
   <h1>Oakley, here's your ducted air con quote</h1>
-  <div class="hmeta">Oakley Annie · 199/70 Hansford Rd, Coombabah QLD 4216 · 30 December 2026</div>
+  <div class="hmeta">Oakley Annie · 199/70 Hansford Rd, Coombabah QLD 4216 · 2 January 2027</div>
   <a class="grate" href="https://search.google.com/local/reviews?placeid=ChIJhfSCf9sDkWsRmFoEpLR64SE" target="_blank" rel="noopener"><span class="g"><svg width="14" height="14" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></span><span class="stars">★★★★★</span> 4.9 from 460+ Google reviews</a>
 </div></header>
 
@@ -449,164 +449,90 @@
 <script>
 /* ===== Everything customer-specific lives in JOB (plus the title, h1, hmeta and #nm/#em above). ===== */
 const JOB={
- "kind": "ducted",
- "address": "199/70 Hansford Rd, Coombabah",
- "size": "8.5kW",
- "note": "Thanks for sending through the floor plan. For ducted, I'd recommend an 8.5kW class reverse-cycle system with four ceiling outlets and three independently controlled zones, and I've priced it in Daikin and Fujitsu with the same outlets and zoning. If you'd like heating and cooling through the whole home with individual bedroom zoning, have a look through, and if the pricing suits, book a time and I'll come out and check the site.",
- "recommended": null,
- "first": 1,
- "options": {
-  "1": {
-   "brand": "Daikin",
-   "indoor": "FDYAN85AV1",
-   "outdoor": "RZA85C2V1",
-   "cool": "8.5",
-   "heat": "—",
-   "price": 13400,
-   "fit": "<b>Best if<\/b> you want established manufacturer support and long-term parts availability."
+  kind:"ducted",
+  address:"199/70 Hansford Rd, Coombabah",
+  size:"10kW",
+  note:"Thanks for sending through the floor plan. I've priced a 10kW reverse-cycle ducted system with four ceiling outlets and three zones in Daikin, Fujitsu and Samsung, all with the same outlets and zoning, so you can compare like for like. The layout is based on your floor plan, so have a look through, and if the pricing suits, book a time and I'll come out and check the site.",
+  recommended:null,
+  first:1,
+  options:{
+    1:{brand:"Daikin",  indoor:"FDYAN100AV1 (TBC with 2027 model numbers)", outdoor:"RZA100C2V1 (TBC with 2027 model numbers)", cool:"10.0",heat:"—",price:11400,
+       fit:"<b>Best if</b> you want established manufacturer support and long-term parts availability."},
+    2:{brand:"Fujitsu", indoor:"model TBC", outdoor:"model TBC", cool:"10.0",heat:"—",price:11150,
+       fit:"<b>Best if</b> you want a good balance of performance, reliability and value."},
+    3:{brand:"Samsung", indoor:"model TBC", outdoor:"model TBC", cool:"10.0",heat:"—",price:10400,
+       fit:"<b>Best if</b> you want the lowest initial installation cost."}
   },
-  "2": {
-   "brand": "Fujitsu",
-   "indoor": "ARTH30KHTA",
-   "outdoor": "AOTH30KBTA",
-   "cool": "8.5",
-   "heat": "—",
-   "price": 13200,
-   "fit": "<b>Best if<\/b> you want a good balance of performance, reliability and value."
-  }
- },
- "zones": "3 zones + constant",
- "outlets": 4,
- "controller": "Standard wall-mounted electronic zoning controller",
- "cardList": [
-  "4 ceiling supply air outlets: main bedroom, bedroom 2, living room and kitchen / dining",
-  "3 independently controlled zones with motorised zone dampers, plus a constant outlet in the kitchen / dining",
-  "Standard wall-mounted electronic zoning controller",
-  "New insulated flexible ductwork, filtered return air, copper pipework and a dedicated electrical circuit",
-  "Commissioning, airflow balancing and a demonstration"
- ],
- "warranty": [
-  "Five-year manufacturer's warranty, subject to applicable manufacturer terms.",
-  "LCMB Group 10-year workmanship warranty.",
-  "Ongoing after-sales service and support.",
-  "Installation completed by our own qualified technicians, not subcontractors."
- ],
- "mfrWarranty": "5 years",
- "extras": [
-  {
-   "id": "at5",
-   "info": "airtouch5",
-   "t": "AirTouch 5 smart zoning + 3 temperature sensors",
-   "d": "AirTouch 5 ($1,700) plus three temperature sensors at $75 each ($225), one per zone.",
-   "p": 1925
+  zones:"3 zones", outlets:4,
+  controller:"Standard wall-mounted electronic zoning controller",
+  cardList:[
+    "4 ceiling supply air outlets: main bedroom, bedroom 2, living room and kitchen / dining",
+    "3 independently controlled zones: main bedroom, bedroom 2, and the open living / kitchen / dining area",
+    "Standard wall-mounted electronic zoning controller with motorised zone dampers",
+    "New insulated flexible ductwork, filtered return air, copper pipework and a dedicated electrical circuit",
+    "Commissioning, airflow balancing and a demonstration"
+  ],
+  warranty:[
+    "Five-year manufacturer's warranty, subject to applicable manufacturer terms.",
+    "LCMB Group 10-year workmanship warranty.",
+    "Ongoing after-sales service and support.",
+    "Installation completed by our own qualified technicians, not subcontractors."
+  ],
+  mfrWarranty:"5 years",
+  extras:[
+    {id:"at5",info:"airtouch5",t:"AirTouch 5 smart zoning + 3 temperature sensors",d:"Replaces the standard zoning controller. AirTouch 5 ($1,950) plus three temperature sensors at $95 each ($285), one per zone.",p:2235},
+    {id:"r15",t:"R1.5 insulated ductwork upgrade",d:"Upgrade to R1.5 insulated ductwork.",p:799}
+  ],
+  zoneMap:{
+    rooms:[
+      {name:"Main bedroom",outlets:1,zone:1,at:1},
+      {name:"Bedroom 2",outlets:1,zone:2,at:2},
+      {name:"Living room",outlets:1,zone:3,at:3},
+      {name:"Kitchen / Dining",outlets:1,zone:3,at:3}
+    ],
+    presets:[],
+    upgrade:{extra:"at5",name:"AirTouch 5",app:"../assets/ac-airtouch5-app.png"}
   },
-  {
-   "id": "at2",
-   "t": "AirTouch 2 zoning controller",
-   "d": "An alternative to the AirTouch 5 upgrade.",
-   "p": 1200
-  },
-  {
-   "id": "r15",
-   "t": "R1.5 insulated ductwork upgrade",
-   "d": "Upgrade to R1.5 insulated ductwork.",
-   "p": 750
-  }
- ],
- "zoneMap": {
-  "rooms": [
-   {
-    "name": "Main bedroom",
-    "outlets": 1,
-    "zone": 1,
-    "at": 1
-   },
-   {
-    "name": "Bedroom 2",
-    "outlets": 1,
-    "zone": 2,
-    "at": 2
-   },
-   {
-    "name": "Living room",
-    "outlets": 1,
-    "zone": 3,
-    "at": 3
-   },
-   {
-    "name": "Kitchen / Dining",
-    "outlets": 1,
-    "zone": "constant",
-    "at": "constant"
-   }
+  zoneNotes:[
+    "The living room and kitchen / dining outlets share one zone, so the open living area heats and cools together.",
+    "This layout is based on the design drawing and will be confirmed at the site inspection."
   ],
-  "presets": [],
-  "upgrade": {
-   "extra": "at5",
-   "name": "AirTouch 5",
-   "app": "../assets/ac-airtouch5-app.png"
-  }
- },
- "zoneNotes": [
-  "The constant outlet will assist with maintaining minimum system airflow, subject to final airflow design."
- ],
- "included": [
-  "Supply and installation of indoor and outdoor units.",
-  "Four ceiling supply air outlets.",
-  "Three independently controlled zones.",
-  "Standard wall-mounted electronic zoning controller.",
-  "Motorised zone dampers.",
-  "New insulated flexible ductwork throughout.",
-  "Filtered return air assembly.",
-  "Supply and return air plenums.",
-  "Insulated copper refrigeration pipework.",
-  "Electrical interconnecting cabling.",
-  "Condensate drainage system.",
-  "Dedicated electrical circuit and circuit protection, subject to switchboard suitability.",
-  "Outdoor electrical isolator.",
-  "Outdoor condenser mounting supports.",
-  "Complete system commissioning and airflow balancing.",
-  "Customer demonstration and operating instructions.",
-  "Removal of installation-related rubbish."
- ],
- "excluded": [
-  "Major electrical or switchboard upgrades.",
-  "Structural alterations.",
-  "Plastering and painting.",
-  "Removal of existing air conditioning equipment.",
-  "The above items are excluded unless specifically included in the final quotation."
- ],
- "payment": "50% deposit upon acceptance of the final quotation. Remaining 50% payable upon completion. Finance options available through Brighte, subject to approval. Final quotation valid for 30 days.",
- "faq": [
-  [
-   "How does the zoning work?",
-   "The main bedroom, bedroom 2 and the living room are each their own zone that you can switch on or off at the wall controller. The kitchen / dining outlet is a constant outlet, which helps maintain minimum system airflow, subject to final airflow design."
+  included:[
+    "Supply and installation of indoor and outdoor units.",
+    "Four ceiling supply air outlets.",
+    "Three independently controlled zones.",
+    "Standard wall-mounted electronic zoning controller.",
+    "Motorised zone dampers.",
+    "New insulated flexible ductwork throughout.",
+    "Filtered return air assembly.",
+    "Supply and return air plenums.",
+    "Insulated copper refrigeration pipework.",
+    "Electrical interconnecting cabling.",
+    "Condensate drainage system.",
+    "Dedicated electrical circuit and circuit protection, subject to switchboard suitability.",
+    "Outdoor electrical isolator.",
+    "Outdoor condenser mounting supports.",
+    "Complete system commissioning and airflow balancing.",
+    "Customer demonstration and operating instructions.",
+    "Removal of installation-related rubbish."
   ],
-  [
-   "Do I need AirTouch 5?",
-   "No, standard three-zone control is included in both prices. AirTouch 5 is an optional upgrade at $1,700, or $1,925 together with three temperature sensors (one per zone). AirTouch 2 at $1,200 is an alternative."
+  excluded:[
+    "Major electrical or switchboard upgrades.",
+    "Structural alterations.",
+    "Plastering and painting.",
+    "Removal of existing air conditioning equipment.",
+    "The above items are excluded unless specifically included in the final quotation."
   ],
-  [
-   "Why is the price confirmed at the inspection?",
-   "All pricing is indicative and subject to site inspection. Haydyn assesses the property and confirms which solution would be most suitable."
-  ],
-  [
-   "What warranty do I get?",
-   "Each option includes a five-year manufacturer's warranty, subject to applicable manufacturer terms. LCMB Group adds a 10-year workmanship warranty, plus ongoing after-sales service and support."
-  ],
-  [
-   "How does payment work?",
-   "A 50% deposit is due when you accept the final quotation, and the remaining 50% is due on completion. Finance options are available through Brighte, subject to approval. The final quotation is valid for 30 days."
-  ],
-  [
-   "When can this be done?",
-   "We can arrange a site inspection in January 2027 and coordinate an installation date that suits you, subject to booking confirmation, equipment availability and weather conditions."
-  ],
-  [
-   "Who will install it?",
-   "Our own qualified LCMB Group technicians, not subcontractors, led by Haydyn."
+  payment:"50% deposit upon acceptance of the final quotation. Remaining 50% payable upon completion. Finance options available through Brighte, subject to approval. Final quotation valid for 30 days.",
+  faq:[
+    ["How does the zoning work?","The main bedroom, bedroom 2 and the open living / kitchen / dining area are each their own zone that you can switch on or off at the wall controller. The living room and kitchen / dining outlets share the third zone."],
+    ["Do I need AirTouch 5?","No, standard three-zone control is included in all three prices. AirTouch 5 is an optional upgrade that replaces the standard zoning controller: $2,235 including three temperature sensors, one per zone."],
+    ["Why is the price confirmed at the inspection?","All pricing is indicative and based on your floor plan, so it's confirmed at the site inspection. Haydyn checks the roof space and access, any body corporate or village rules for the outdoor unit, where the indoor and outdoor units go, your electrical supply and switchboard, and the return air position."],
+    ["What warranty do I get?","Each option includes a five-year manufacturer's warranty, subject to applicable manufacturer terms. LCMB Group adds a 10-year workmanship warranty, plus ongoing after-sales service and support."],
+    ["How does payment work?","A 50% deposit is due when you accept the final quotation, and the remaining 50% is due on completion. Finance options are available through Brighte, subject to approval. The final quotation is valid for 30 days."],
+    ["When can this be done?","We can arrange a site inspection in January 2027 and coordinate an installation date that suits you, subject to booking confirmation, equipment availability and weather conditions."],
+    ["Who will install it?","Our own qualified LCMB Group technicians, not subcontractors, led by Haydyn."]
   ]
- ]
 };
 /* ===== Template code below: no customer details. ===== */
 const OPTS=JOB.options, NUMS=Object.keys(OPTS).map(Number);
