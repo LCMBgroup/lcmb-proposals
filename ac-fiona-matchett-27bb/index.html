@@ -452,20 +452,21 @@ const JOB={
   kind:"ducted",
   address:"8 Danielle Street, Oxenford",
   size:"14kW",
-  note:"Thanks for sending through the updated floor plan. As you asked, I've priced the 14kW ducted system in Daikin and Fujitsu, with AirTouch 5 and a sensor in each zone, and removal of the living room and family room splits, as options you can add. Based on your budget and wanting reliability well past the warranty, I'd personally start with the Fujitsu, and we'll confirm the sizing at the site inspection.",
+  note:"Thanks for sending through the updated floor plan. As you asked, I've priced the 14kW ducted system in Daikin and Fujitsu with AirTouch 5 and a sensor in each zone included, and removal of the living room and family room splits as an option you can add. Based on your budget and wanting reliability well past the warranty, I'd personally start with the Fujitsu, and we'll confirm the sizing at the site inspection.",
   recommended:2,
   first:2,
   options:{
-    1:{brand:"Daikin",  indoor:"FDYAN140AV1 (TBC with 2027 model numbers)", outdoor:"RZA140C2V1 (TBC with 2027 model numbers)", cool:"14.0",heat:"16.5",price:13800,
+    1:{brand:"Daikin",  indoor:"FDYAN140AV1 (TBC with 2027 model numbers)", outdoor:"RZA140C2V1 (TBC with 2027 model numbers)", cool:"14.0",heat:"16.5",price:16415,
        fit:"<b>Best if</b> long-term ownership and reliability are your main priorities."},
-    2:{brand:"Fujitsu", indoor:"ARTH54KHTA (TBC with 2027 model numbers)", outdoor:"AOTH54KBTA (TBC with 2027 model numbers)", cool:"14.0",heat:"15.5",price:13550,
+    2:{brand:"Fujitsu", indoor:"ARTH54KHTA (TBC with 2027 model numbers)", outdoor:"AOTH54KBTA (TBC with 2027 model numbers)", cool:"14.0",heat:"15.5",price:16165,
        fit:"<b>Best if</b> you want a good balance between initial installation cost, established reliability and after-sales support. This is where I'd personally start."}
   },
   zones:"7 zones", outlets:9,
-  controller:"Standard wall-mounted zoning controller",
+  controller:"AirTouch 5 smart zoning controller with a temperature sensor in each zone",
   cardList:[
     "9 new ceiling outlets across the five bedrooms, living room, family room and kitchen",
     "7 independently controlled zones with motorised zone dampers",
+    "AirTouch 5 smart zoning controller with Wi-Fi and phone app control, plus a temperature sensor in each of the 7 zones",
     "Complete new insulated ductwork, return air grille and filtration, copper pipework and a new dedicated electrical circuit",
     "Airflow balancing, commissioning, demonstration and handover"
   ],
@@ -477,38 +478,22 @@ const JOB={
   ],
   mfrWarranty:"5 years parts and labour",
   extras:[
-    {id:"at5",info:"airtouch5",t:"AirTouch 5 smart zoning + 7 temperature sensors",d:"AirTouch 5 ($1,950) plus seven temperature sensors at $95 each ($665), one per zone, so each zone can have its own setting.",p:2615},
     {id:"r15",t:"R1.5 insulated ductwork upgrade",d:"Upgrade the applicable ductwork to higher-rated R1.5 insulation to help reduce thermal losses through the roof cavity and improve overall system efficiency.",p:799},
     {id:"splitrm",t:"Remove existing split systems",d:"Removal of the living room and family room split systems. Choose how many.",p:99,each:true,max:2}
   ],
-  zoneMap:{
-    rooms:[
-      {name:"Master bedroom",outlets:1,zone:1,at:1},
-      {name:"Bedroom 2",outlets:1,zone:2,at:2},
-      {name:"Bedroom 3",outlets:1,zone:3,at:3},
-      {name:"Bedroom 4",outlets:1,zone:4,at:4},
-      {name:"Bedroom 5 – converted dining room",outlets:1,zone:5,at:5},
-      {name:"Main living room",outlets:2,zone:6,at:6},
-      {name:"Family room",outlets:1,zone:7,at:7},
-      {name:"Kitchen",outlets:1,zone:7,at:7}
-    ],
-    presets:[],
-    upgrade:{extra:"at5",name:"AirTouch 5",app:"../assets/ac-airtouch5-app.png"}
-  },
-  zoneNotes:[
-    "Seven areas of the home can each be switched on or off. The family room and kitchen outlets share one zone.",
-    "We'll pay particular attention to the converted bedroom, as it gets particularly hot.",
-    "This layout is based on the design drawing and will be confirmed at the site inspection."
-  ],
+  zoneMap:null,
+  zoneNotes:[],
   included:[
     "Supply and installation of the selected indoor and outdoor units.",
     "Nine new ceiling outlets.",
     "Seven motorised zone dampers.",
-    "Standard wall-mounted zoning controller.",
+    "AirTouch 5 smart zoning controller with Wi-Fi and phone app control.",
+    "Seven AirTouch 5 temperature sensors, one per zone.",
+    "Zone 1: master bedroom (1 outlet). Zone 2: bedroom 2 (1 outlet). Zone 3: bedroom 3 (1 outlet). Zone 4: bedroom 4 (1 outlet). Zone 5: bedroom 5, the converted dining room (1 outlet). Zone 6: main living room (2 outlets). Zone 7: family room and kitchen (1 outlet each).",
+    "This layout is based on the design drawing and will be confirmed at the site inspection.",
     "Complete new insulated flexible ductwork.",
     "Insulated supply and return air plenums.",
     "Return air grille and washable filter assembly.",
-    "Wall-mounted air conditioning controller.",
     "New insulated copper refrigeration pipework.",
     "New electrical interconnecting cabling.",
     "New dedicated electrical circuit from the existing switchboard, subject to available capacity.",
@@ -536,8 +521,8 @@ const JOB={
   ],
   payment:"A 50% deposit is payable upon acceptance of the final quotation. The remaining 50% is payable upon completion of installation.",
   faq:[
-    ["How does the zoning work?","Seven zones: the master bedroom, bedrooms 2, 3 and 4, the converted dining room (bedroom 5), the main living room, and the family room and kitchen together, each switched on or off at the wall zoning controller. All zones share one temperature setting unless you add AirTouch 5 with sensors."],
-    ["Do I need AirTouch?","AirTouch 5 is available as an upgrade: a touchscreen with Wi-Fi and phone app control, plus a wireless temperature sensor in each of the seven zones so each zone can have its own setting. It's $2,615 including the seven sensors."],
+    ["How does the zoning work?","Seven zones: the master bedroom, bedrooms 2, 3 and 4, the converted dining room (bedroom 5), the main living room, and the family room and kitchen together, each switched on or off from the AirTouch 5 touchscreen or phone app. With a temperature sensor in each zone, each zone can have its own setting."],
+    ["Is AirTouch included?","Yes. With seven zones, AirTouch 5 is included in both prices: a touchscreen with Wi-Fi and phone app control, plus a wireless temperature sensor in each of the seven zones so each zone can have its own setting."],
     ["Why is the price confirmed at the inspection?","The layout is based on your floor plan, so Haydyn confirms it on site. He checks the roof space and access, the indoor and outdoor unit positions, the return air position in the hallway, your electrical supply and switchboard, the pipework run, the boarded-over glass and the computer room, and the two splits to be removed, and confirms whether 14kW is still the right size. If anything changes, you'll know before we go ahead."],
     ["What warranty do I get?","Each option includes a five-year residential manufacturer's parts and labour warranty, subject to the manufacturer's terms and conditions. LCMB Group adds a 10-year workmanship warranty."],
     ["How does payment work?","A 50% deposit is due when you accept the final quotation, and the remaining 50% is due when the installation is complete. Finance is also available through Brighte, subject to eligibility and approval."],
