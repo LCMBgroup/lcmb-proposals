@@ -288,7 +288,7 @@
 
 <header class="hero compact"><img src="../assets/grp_sq_white.png" alt="" class="watermark"><div class="wrap">
   <h1>Farhan, here's your ducted air con quote</h1>
-  <div class="hmeta">Farhan Desai · 16 Coach Street, Greenbank QLD 4124 · 23 December 2026</div>
+  <div class="hmeta">Farhan Desai · 16 Coach Street, Greenbank QLD 4124 · 2 January 2027</div>
   <a class="grate" href="https://search.google.com/local/reviews?placeid=ChIJhfSCf9sDkWsRmFoEpLR64SE" target="_blank" rel="noopener"><span class="g"><svg width="14" height="14" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></span><span class="stars">★★★★★</span> 4.9 from 460+ Google reviews</a>
 </div></header>
 
@@ -451,41 +451,57 @@
 const JOB={
   kind:"ducted",
   address:"16 Coach Street, Greenbank",
-  size:"16kW",
-  note:"Thanks for sending through the floor plan. I've priced a Daikin and a Fujitsu 16kW reverse-cycle ducted system, each with nine ceiling outlets and eight zones, plus an optional AirTouch 5 upgrade. Have a look through, and when you're ready, book a time and we'll come out and check the site.",
+  size:"12.5kW",
+  note:"Thanks for sending through the floor plan. I've priced a 12.5kW reverse-cycle ducted system in Daikin, Fujitsu and Samsung, each with seven ceiling outlets and six zones, plus optional AirTouch 5 and R1.5 ductwork upgrades. The layout is based on your floor plan, so have a look through, and when you're ready, book a time and we'll come out and check the site.",
   recommended:null,
-  first:3,
+  first:1,
   options:{
-    3:{brand:"Daikin", indoor:"FDYAN160AV1", outdoor:"RZA160CV1", cool:"15.5",heat:"18.0",price:16500,
+    1:{brand:"Daikin",  indoor:"FDYAN125AV1 (TBC with 2027 model numbers)", outdoor:"RZA125C2V1 (TBC with 2027 model numbers)", cool:"12.5",heat:"—",price:13300,
        fit:"<b>Best if</b> you want established manufacturer support and long-term parts availability."},
-    4:{brand:"Fujitsu", indoor:"ARTH60KHTA", outdoor:"AOTH60KBTA", cool:"15.5",heat:"18.0",price:16000,
-       fit:"<b>Best if</b> you want a good balance of performance, reliability and value."}
+    2:{brand:"Fujitsu", indoor:"ARTH45KHTA (TBC with 2027 model numbers)", outdoor:"AOTH45KBTA (TBC with 2027 model numbers)", cool:"12.5",heat:"—",price:13050,
+       fit:"<b>Best if</b> you want a good balance of performance, reliability and value."},
+    3:{brand:"Samsung", size:"12kW", indoor:"AC120TNHPKG/SA (TBC with 2027 model numbers)", outdoor:"AC120TXAPKG/SA (TBC with 2027 model numbers)", cool:"12.0",heat:"—",price:12300,
+       fit:"<b>Best if</b> you want the lowest initial installation cost."}
   },
-  zones:"8 zones", outlets:9,
+  zones:"6 zones", outlets:7,
   controller:"Wall-mounted controller and zone control",
   cardList:[
-    "9 insulated ceiling outlets",
-    "8 individually controlled zones",
+    "7 insulated ceiling outlets: four bedrooms, media room, living and dining",
+    "6 individually controlled zones",
     "Wall-mounted controller and zone control",
     "New insulated ductwork, filtered return-air grille, copper pipework and a dedicated electrical circuit",
     "Installation, airflow balancing, commissioning and handover"
   ],
   warranty:[
-    "Daikin and Fujitsu equipment is covered by the applicable manufacturer's warranty, subject to the selected model and warranty conditions.",
+    "Daikin, Fujitsu and Samsung equipment is covered by the applicable manufacturer's warranty, subject to the selected model and warranty conditions.",
     "Newly supplied zoning components and controllers are covered by their applicable manufacturer's warranties.",
     "LCMB Group provides a 10-year workmanship warranty on installation works completed by LCMB Group."
   ],
   mfrWarranty:"Applicable manufacturer's warranty",
   extras:[
-    {id:"at5",info:"airtouch5",t:"AirTouch 5 smart zoning + temperature sensors",d:"Optional upgrade to a touchscreen with Wi-Fi, phone app control and scheduling, plus temperature sensors so each zone can hold its own temperature.",p:2200}
+    {id:"at5",info:"airtouch5",t:"AirTouch 5 smart zoning + 6 temperature sensors",d:"Replaces the standard zone control. AirTouch 5 ($1,950) plus six temperature sensors at $95 each ($570), one per zone, so each zone can hold its own temperature.",p:2520},
+    {id:"r15",t:"R1.5 insulated ductwork upgrade",d:"Upgrade to R1.5 insulated ductwork.",p:799}
   ],
-  zoneMap:null,
-  zoneNotes:[],
+  zoneMap:{
+    rooms:[
+      {name:"Master bedroom",outlets:1,zone:1,at:1},
+      {name:"Bedroom 2",outlets:1,zone:2,at:2},
+      {name:"Bedroom 3",outlets:1,zone:3,at:3},
+      {name:"Bedroom 4",outlets:1,zone:4,at:4},
+      {name:"Media room",outlets:1,zone:5,at:5},
+      {name:"Living / Dining / Kitchen",outlets:2,zone:6,at:6}
+    ],
+    presets:[],
+    upgrade:{extra:"at5",name:"AirTouch 5",app:"../assets/ac-airtouch5-app.png"}
+  },
+  zoneNotes:[
+    "Each bedroom, the media room and the open living / dining / kitchen area can be switched on or off on its own.",
+    "This layout is based on the design drawing and will be confirmed at the site inspection."
+  ],
   included:[
-    "Supply and installation of the selected reverse-cycle ducted indoor unit (Daikin FDYAN160AV1 or Fujitsu ARTH60KHTA).",
-    "Supply and installation of the matching outdoor condenser (Daikin RZA160CV1 or Fujitsu AOTH60KBTA).",
-    "Nine insulated ceiling supply-air outlets throughout the nominated areas.",
-    "Zoning with eight individually controlled zones.",
+    "Supply and installation of the selected reverse-cycle ducted indoor unit and matching outdoor condenser.",
+    "Seven insulated ceiling supply-air outlets throughout the nominated areas.",
+    "Zoning with six individually controlled zones.",
     "Wall-mounted air conditioning controller and zone control.",
     "Compatible motorised zoning dampers and associated control wiring.",
     "New insulated flexible supply-air ductwork.",
@@ -513,10 +529,10 @@ const JOB={
   ],
   payment:"A 50% deposit is required upon acceptance of the final quotation, following completion of the site inspection. The remaining balance is payable upon completion of the installation works. Any additional approved works or variations will be invoiced separately in accordance with the agreed payment arrangements.",
   faq:[
-    ["How does the zoning work?","The system has eight zones, so you can switch areas on or off and only run the rooms you're using. The final zone layout is confirmed at the site inspection against your floor plan, duct routes and the manufacturer's minimum-airflow requirements."],
-    ["Why is the price confirmed at the inspection?","We check your roof space and access, where the indoor and outdoor units go, outlet positions and zoning, the return-air location, pipe and drain routes, and your switchboard capacity. If anything changes, you'll know before we go ahead."],
+    ["How does the zoning work?","The system has six zones: the master bedroom, bedrooms 2, 3 and 4, the media room, and the open living / dining / kitchen area, so you can switch areas on or off and only run the rooms you're using. The final zone layout is confirmed at the site inspection."],
+    ["Why is the price confirmed at the inspection?","The layout is based on your floor plan, so we confirm it on site. We check the roof space and access, the indoor and outdoor unit positions, the return air position in the entry hall, your electrical supply and switchboard, and the pipework run. If anything changes, you'll know before we go ahead."],
     ["Can I do the air con together with solar and battery?","Yes. As you're looking at ducted air conditioning, solar and battery together, we can review it all as a package, and any available package discount will be confirmed after the site inspection and before you commit."],
-    ["What warranty do I get?","The Daikin or Fujitsu equipment is covered by the applicable manufacturer's warranty, subject to the model and warranty conditions. LCMB Group adds a 10-year workmanship warranty on our installation work."],
+    ["What warranty do I get?","The Daikin, Fujitsu or Samsung equipment is covered by the applicable manufacturer's warranty, subject to the model and warranty conditions. LCMB Group adds a 10-year workmanship warranty on our installation work."],
     ["How does payment work?","A 50% deposit is due when you accept the final quote after the site inspection. The balance is due when the installation is complete."],
     ["Who will install it?","Our own LCMB Group air conditioning team."]
   ]
